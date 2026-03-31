@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115年度第五次模擬考 國文 完整題目檢討</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --ink: #1a1209; --paper: #fdf8f0; --warm: #f5ede0; --gold: #c8931a;
+    --red: #c0392b; --green: #27614a; --blue: #1e4d8c; --muted: #7a6a55;
+    --border: #d4c4a8; --easy: #27614a; --medium: #c8931a; --hard: #c0392b;
+    --base-size: 15px; /* 預設基礎字體大小 */
+  }
+
+  /* 開啟投屏模式時，基礎字體變大 */
+  body.proj-mode { --base-size: 24px; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: var(--base-size); 
+    line-height: 1.8;
+  }
+
+  /* 頂部標題與投屏按鈕 */
+  header { background: var(--ink); color: var(--paper); padding: 40px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: '國'; position: absolute; font-family: 'Noto Serif TC', serif; font-size: 300px; font-weight: 900; color: rgba(255,255,255,0.04); right: -40px; top: -60px; line-height: 1; }
+  .header-label { font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  header h1 { font-family: 'Noto Serif TC', serif; font-size: clamp(22px, 4vw, 36px); font-weight: 900; letter-spacing: 2px; }
+  header p { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 8px; }
+  .proj-btn { position: absolute; top: 30px; right: 24px; padding: 8px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .proj-btn:hover { background: rgba(255,255,255,0.2); }
+  body.proj-mode .proj-btn { background: var(--gold); border-color: var(--gold); }
+
+  /* 頁籤 */
+  .tabs { display: flex; gap: 0; background: var(--ink); padding: 0 24px; overflow-x: auto; border-bottom: 3px solid var(--gold); }
+  .tab-btn { padding: 12px 20px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-family: 'Noto Sans TC', sans-serif; font-size: 13px; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -3px; transition: all 0.2s; }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: white; }
+
+  section { display: none; } section.active { display: block; }
+  .container { max-width: 96%; margin: 0 auto; padding: 32px 20px; }
+
+  /* 成績與五標區塊 */
+  .score-section { background: var(--warm); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 32px; }
+  .score-title { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .score-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .five-standards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 28px; }
+  .standard-card { background: white; border-radius: 10px; padding: 14px 10px; text-align: center; border: 2px solid var(--border); transition: transform 0.15s; }
+  .standard-card:hover { transform: translateY(-2px); }
+  .standard-card.highlight { border-color: var(--gold); background: #fffbf0; }
+  .standard-name { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 6px; }
+  .standard-score { font-family: 'Noto Serif TC', serif; font-size: 28px; font-weight: 900; color: var(--ink); }
+  .standard-pct { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .calc-area { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .calc-left label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .score-input-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .score-input-wrap input { width: 80px; padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px; font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; text-align: center; background: white; color: var(--ink); outline: none; }
+  .score-input-wrap input:focus { border-color: var(--gold); }
+  .score-help { font-size: 12px; color: var(--muted); }
+  .calc-btn { padding: 10px 24px; background: var(--gold); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans TC', sans-serif; transition: background 0.2s; }
+  .calc-btn:hover { background: #a0740e; }
+  .result-card { background: white; border-radius: 10px; padding: 18px; border: 2px solid var(--border); }
+  .result-rank { font-family: 'Noto Serif TC', serif; font-size: 28px; font-weight: 900; color: var(--ink); }
+  .result-bar { margin-top: 10px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .result-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.6s ease; }
+
+  /* 逐題檢討 - 難易度過濾按鈕 */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .filter-btn { padding: 6px 16px; border-radius: 20px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 13px; font-family: 'Noto Sans TC', sans-serif; transition: all 0.15s; color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .filter-btn:hover { border-color: var(--ink); }
+
+  /* 逐題檢討 - 題目卡片 */
+  .q-card { background: white; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; transition: box-shadow 0.2s; }
+  .q-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .q-header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; background: var(--warm); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  .q-card.open .q-header { border-bottom-color: var(--border); }
+  .q-num { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; color: var(--gold); min-width: 36px; }
+  .q-preview { flex: 1; font-size: calc(var(--base-size) * 1.0); color: var(--ink); line-height: 1.5; } 
+  .q-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .q-answer { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 900; color: var(--green); background: rgba(39,97,74,0.1); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .difficulty { font-size: 12px; letter-spacing: 1px; }
+  .diff-easy { color: var(--easy); } .diff-medium { color: var(--medium); } .diff-hard { color: var(--hard); }
+  .q-toggle { width: 24px; height: 24px; color: var(--muted); transition: transform 0.25s; flex-shrink: 0; }
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+  .q-body { display: none; padding: 20px 24px; }
+  .q-card.open .q-body { display: block; }
+  
+  .q-explain { margin-bottom: 16px; }
+  .explain-title { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .explain-text { font-size: calc(var(--base-size) * 0.95); line-height: 1.9; color: var(--ink); } 
+  .key-point { background: rgba(200,147,26,0.1); border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; margin: 12px 0; }
+
+  /* ABCD 選項排版樣式 */
+  .options { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .opt { padding: 8px 12px; background: rgba(0,0,0,0.03); border-radius: 6px; font-size: calc(var(--base-size) * 0.9); }
+  .opt.correct { background: rgba(39,97,74,0.1); border-left: 3px solid var(--green); font-weight: bold; }
+
+  /* 題組整理 - 標籤與膠囊 */
+  .group-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .group-title { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 16px; margin-bottom: 10px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .group-tag { font-size: 11px; background: var(--warm); border: 1px solid var(--border); color: var(--muted); padding: 2px 8px; border-radius: 10px; }
+  .group-qs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-chip { font-size: 13px; background: var(--warm); border: 1px solid var(--border); padding: 3px 10px; border-radius: 16px; cursor: pointer; transition: all 0.15s; }
+  .q-chip:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* 題組文章共用區塊樣式 */
+  .passage-box { display: none; margin-bottom: 20px; border: 2px solid var(--gold); background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .passage-box.open { display: block; animation: fadeIn 0.3s ease; }
+  .passage-title { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 12px; border-bottom: 2px dashed var(--border); padding-bottom: 8px; }
+  .an-text { font-size: calc(var(--base-size) * 0.95); line-height: 1.8; color: var(--ink); }
+  .passage-btn { padding: 4px 10px; background: rgba(200,147,26,0.1); border: 1px solid var(--gold); color: var(--gold); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; margin-left: auto; transition: all 0.2s; }
+  .passage-btn:hover { background: var(--gold); color: white; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 600px) {
+    .five-standards { grid-template-columns: repeat(3, 1fr); }
+    .calc-area { grid-template-columns: 1fr; }
+  }
+
+ /* 🌟 投屏專用無敵霸王版：強行放大所有圖片 */
+  .q-card img {
+      width: 90% !important;          /* 加上 !important 強制執行 90% 寬度 */
+      max-width: 800px !important;    /* 強制最大寬度 */
+      height: auto !important;        /* 強制比例正常，避免圖片被拉成變形怪 */
+      display: block !important;
+      margin: 15px auto !important;   
+      border-radius: 8px;  
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">115年度第五次模擬考 國文 完整題目檢討</div>
+  <h1>國文科 完整題目檢討</h1>
+  <p>38 題選擇題 · 公告答案 · 難易分析 · 五標對照 · 考後研討數據</p>
+  <button class="proj-btn" onclick="toggleProjMode()">📽️ 投屏模式</button>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('scores')">五標與成績</button>
+  <button class="tab-btn" onclick="showTab('review')">逐題檢討</button>
+  <button class="tab-btn" onclick="showTab('groups')">題組整理</button>
+</div>
+
+<div class="container">
+  
+  <section id="tab-scores" class="active">
+    <div class="score-section">
+      <div class="score-title">🎯 112 年度五標對照表</div>
+      <div class="five-standards">
+        <div class="standard-card"><div class="standard-name">頂標</div><div class="standard-score">78</div></div>
+        <div class="standard-card"><div class="standard-name">前標</div><div class="standard-score">66</div></div>
+        <div class="standard-card"><div class="standard-name">均標</div><div class="standard-score">52</div></div>
+        <div class="standard-card"><div class="standard-name">後標</div><div class="standard-score">40</div></div>
+        <div class="standard-card"><div class="standard-name">底標</div><div class="standard-score">30</div></div>
+      </div>
+      
+      <div class="calc-area">
+        <div class="calc-left">
+          <label>請輸入您的答對題數與寫作成績：</label>
+          <div class="score-input-wrap">
+            <input type="number" id="correct-count" placeholder="0" min="0" max="38">
+            <span class="score-help">題 (每題 2 分) ＋</span>
+            <input type="number" id="essay-score" placeholder="0" min="0" max="24">
+            <span class="score-help">分 (寫作)</span>
+            <button class="calc-btn" onclick="calcScore()">計算落點</button>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-rank" id="result-score">-- 分</div>
+          <div id="result-label" style="font-size:14px; color:var(--muted); margin-top:5px;">請輸入成績以計算落點區間</div>
+          <div class="result-bar"><div class="result-fill" id="result-fill" style="width: 0%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-review">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterQ('all', this)">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('easy', this)">基礎題</button>
+      <button class="filter-btn" onclick="filterQ('medium', this)">中等題</button>
+      <button class="filter-btn" onclick="filterQ('hard', this)">進階題</button>
+    </div>
+
+    <div id="fixed-passage-container" class="passage-box">
+      <div id="passage-content"></div>
+    </div>
+
+    <div id="q-list">
+      </div>
+  </section>
+
+  <section id="tab-groups">
+    
+    <div class="group-card">
+      <div class="group-title">閱讀一 <span class="group-tag">第 11–14 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-14')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p11-14'); goToQ(11)">11. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p11-14'); goToQ(12)">12. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p11-14'); goToQ(13)">13. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p11-14'); goToQ(14)">14. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀二 <span class="group-tag">第 15–17 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p15-17')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p15-17'); goToQ(15)">15. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p15-17'); goToQ(16)">16. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p15-17'); goToQ(17)">17. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀三 <span class="group-tag">第 18–21 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p18-21')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p18-21'); goToQ(18)">18. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p18-21'); goToQ(19)">19. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p18-21'); goToQ(20)">20. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p18-21'); goToQ(21)">21. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀四 <span class="group-tag">第 22–23 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p22-23')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p22-23'); goToQ(22)">22. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p22-23'); goToQ(23)">23. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀五 <span class="group-tag">第 24–27 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p24-27')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p24-27'); goToQ(24)">24. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p24-27'); goToQ(25)">25. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p24-27'); goToQ(26)">26. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p24-27'); goToQ(27)">27. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀六：沈括論銅鏡 <span class="group-tag">第 28–30 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p28-30')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p28-30'); goToQ(28)">28. 科學觀察</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p28-30'); goToQ(29)">29. 圖文整合</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p28-30'); goToQ(30)">30. 當代觀點</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀七 <span class="group-tag">第 31–33 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p31-33')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p31-33'); goToQ(31)">31. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p31-33'); goToQ(32)">32. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p31-33'); goToQ(33)">33. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀八 <span class="group-tag">第 34–36 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p34-36')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p34-36'); goToQ(34)">34. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p34-36'); goToQ(35)">35. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p34-36'); goToQ(36)">36. 題目解析</span>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <div class="group-title">閱讀九 <span class="group-tag">第 37–38 題</span>
+        <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p37-38')">📜 查看原文</button>
+      </div>
+      <div class="group-qs">
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p37-38'); goToQ(37)">37. 題目解析</span>
+        <span class="q-chip" onclick="event.stopPropagation(); showPassage('p37-38'); goToQ(38)">38. 題目解析</span>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+  // ==========================================
+  // ⚠️ 第一步：請把你的 38 題題庫資料 (qData) 貼回下面這個陣列裡面！
+  // ==========================================
+  const qData = [
+    {
+  n: 1,
+  ans: 'A',
+  diff: 'easy',
+  preview: `下列文句，何者用字完全正確？<br><br>(A) 籌備多年，鐵路竣工<br>(B) 匆匆容容，游刃有餘<br>(C) 曠世巨作，震憾登場<br>(D) 珠聯壁合，白頭諧老`,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)"> (A) 正確：</b>用字完全無誤。</li>
+      <li><b style="color:var(--red)"> (B) 錯誤：</b>「匆匆容容」應改為「從容」。<br><small>註：<b>「游刃有餘」</b>出自《莊子．養生主》，形容技藝熟練。</small></li>
+      <li><b style="color:var(--red)"> (C) 錯誤：</b>「震憾」應改為「<b>撼</b>」。<br><small>辨析：「撼」(手部)代表搖動、衝擊；「憾」(心部)代表遺憾、悔恨。</small></li>
+      <li><b style="color:var(--red)"> (D) 錯誤：</b>包含兩處錯誤。<br>1. 「珠聯壁合」應改為「<b>璧</b>」(玉部)，指美玉。<br>2. 「白頭諧老」應改為「<b>偕</b>」(人部)，指共同、在一起。</small></li>
+    </ul>
+  `,
+  keypoint: `<b>以義辨形：</b>學會從字義回推部首（如：玉部「璧」、手部「撼」）。<br><b>應用文題辭：</b>婚禮常用詞「珠聯璧合」、「白頭偕老」是考卷常客。`,
+  wrong: `<b>視覺補償：</b>容易將熟悉的「壁」自動替代掉「璧」。<br><b>掃描式讀法：</b>壓力下大腦會自動修正錯誤字，導致看不出「震憾」有誤。<br><b>語感偏差：</b>受口語「和諧」影響而誤選「諧老」，忽略「偕」字本義為「共同」。`,
+  texts: ['字形辨正', '成語運用', '莊子']
+},
+ {
+  n: 2,
+  ans: 'D',
+  diff: 'easy',
+  preview: `
+    <div style="border:1px dashed var(--border); padding:10px; margin-bottom:10px; font-size:0.95em;">
+      <b>【「危」的用法說明】</b><br>
+      ① 不安全。如：國「危」。<br>
+      ② 正、端正、正直的。如：「危」言正色；危言「危」行。<br>
+      ③ 高聳的。如：細草微風岸，「危」檣獨夜舟。
+    </div>
+    參照上述說明，下列甲、乙中的「危」，最適當的歸類是：<br>
+    甲、「<b>危</b>」樓高百尺，手可摘星辰。<br>
+    乙、蘇子愀然，正襟「<b>危</b>」坐而問客。<br><br>
+    (A) 甲屬於①，乙屬於② (B) 甲屬於①，乙屬於③<br>
+    (C) 甲屬於③，乙屬於① (D) 甲屬於③，乙屬於②
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">甲、「危」樓高百尺：</b><br>出自李白〈夜宿山寺〉。由後文「高百尺」、「手可摘星辰」可知，此處形容樓房極高，對應 <b>③ 高聳的</b>。</li>
+      <li><b style="color:var(--blue)">乙、正襟「危」坐：</b><br>出自蘇軾<b>〈赤壁賦〉</b>。指整理衣襟，端正地坐著。對應 <b>② 正、端正、正直的</b>。</li>
+      <hr style="border:0; border-top:1px solid #ddd; margin:10px 0;">
+      <li><b style="color:var(--red)">常見錯誤分析：</b></li>
+      <li>甲選 ①（不安全）：這是受現代漢語「危樓」影響。古漢語中「危」多指高。</li>
+      <li>乙選 ①（不安全）：邏輯不通，「坐法」與安全無關。</li>
+    </ul>
+  `,
+  keypoint: `<b>一字多義辨析：</b>「危」在古文中常見三義：不安全、正、高聳。<br><b>文學常識：</b>熟悉課文〈赤壁賦〉中的經典動作描述「正襟危坐」。`,
+  wrong: `<b>現代語感干擾：</b>容易用現代「危險」的定義去套用古文（如將「危樓」誤解為海砂屋或即將倒塌的樓）。<br><b>上下文連結不足：</b>忽略了「高百尺」這個明顯的提示關鍵字。`,
+  texts: ['一字多義', '蘇軾', '赤壁賦', '李白']
+},
+ {
+  n: 3,
+  ans: 'D',
+  diff: 'medium',
+  preview: `
+    《紅樓夢》：「既開了灶，便要<b>作東</b>。雖然是頑意兒，也要顧前顧後，又要自己便宜，又要不得罪人。」<br><br>
+    文中「<b>作東</b>」的意思、典故出處依序是：<br>
+    (A) 擬計畫／《史記．鴻門宴》<br>
+    (B) 擬計畫／《左傳．燭之武退秦師》<br>
+    (C) 做主人／《史記．鴻門宴》<br>
+    (D) 做主人／《左傳．燭之武退秦師》
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 詞義辨析：</b><br>在《紅樓夢》與現代語境中，「作東」是指<b>「做主人」</b>（通常指請客或負責接待）。</li>
+      <li style="margin-top:10px;"><b style="color:var(--blue)">● 典故出處：</b><br>源自<b>《左傳．燭之武退秦師》</b>中的「東道主」。<br>文中提到：「若舍鄭以為<b>東道主</b>，行李之往來，共其乏困」，指鄭國願作為秦國在東方道路上的主人，供應物資。</li>
+    </ul>
+  `,
+  keypoint: `
+    <b>1. 詞彙起源連結：</b>生活詞彙（東道主、推敲、破釜沈舟）多源自經典古文，需建立對應關係。<br>
+    <b>2. 跨文本遷移：</b>理解詞彙如何從春秋的外交辭令，演變成清代小說及現代的通用語。
+  `,
+  wrong: `
+    <b>1. 張冠李戴：</b>容易混淆《左傳》與《史記》，兩者皆涉及外交說辭，記憶需精確。<br>
+    <b>2. 主觀投射：</b>若不熟典故，易受引文「顧前顧後」影響而誤解為「擬定計畫」。<br>
+    <b>3. 無效閱讀：</b>壓力下快速掃描熟悉的書名，未對齊「作東」與「東道主」的關聯。
+  `,
+  texts: ['文學典故', '左傳', '紅樓夢', '成語溯源']
+},
+  {
+  n: 4,
+  ans: 'C',
+  diff: 'medium',
+  preview: `
+    下文畫底線處的文句修改建議，何者正確？<br>
+    學習歷程檔案紀錄了 ①<u>學生各階段 3 年間的學習成果</u>，故自 111 學年度起，②<u>學習歷程檔案將列入四技二專招生入學甄試項目之參採</u>。對學生而言，透過自我檢視與學習成果，於四技二專入學招生時，③<u>選擇符合自身志趣相呼應目標校系所須的項目</u>，勾選後匯出，不用再費心編排及印刷，也能 ④<u>降低升學前準備備審資料的負擔</u>。<br><br>
+    (A) ① 應改為「學生 3 年間各階段的學習成果」<br>
+    (B) ② 應改為「學習歷程檔案將四技二專招生入學甄試列為參採項目」<br>
+    (C) ③ 應改為「選擇符合自身志趣且與目標校系相呼應的項目」<br>
+    (D) ④ 應改為「增加升學前準備備審資料的能力」
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)">● (C) 為何正確：</b><br>原句「自身志趣相呼應目標校系」屬於<b>成分殘缺</b>。修改建議加入了連接詞「且」與介詞「與」，調整為「符合自身志趣<b>且與</b>目標校系相呼應」，邏輯才完整。</li>
+      <li style="margin-top:10px;"><b style="color:var(--red)">● 其他選項辨析：</b><br>
+        (A) 原句語序尚通，修改並非必要。<br>
+        (B) 原句為被動用法，結構完整，修改僅是修辭選擇。<br>
+        (D) <b>改變原意</b>。原文強調減輕「負擔」，改為增加「能力」偏離了上下文脈絡。
+      </li>
+    </ul>
+  `,
+  keypoint: `
+    <b>1. 長難句拆解：</b>練習尋找主、謂、賓語。若動詞（相呼應）缺乏介詞（與），即為語法錯誤。<br>
+    <b>2. 邏輯連貫：</b>修改病句的前提是<b>「不改變原意」</b>。
+  `,
+  wrong: `
+    <b>1. 脈絡斷裂：</b>因句子太長忽略詞語搭配（如：A「與」B相呼應），大腦未深層編碼而產生無效閱讀。<br>
+    <b>2. 視覺化陷阱：</b>只選「更順口」的字眼，忽略嚴謹度（如 D 選項邏輯不通）。<br>
+    <b>3. 自動補償：</b>大腦自動把不通順的句子「腦補」正確，需養成圈選關鍵動詞的習慣。
+  `,
+  texts: ['語法辨析', '病句修改', '學習歷程檔案']
+},
+  {
+  n: 5,
+  ans: 'C',
+  diff: 'medium',
+  preview: `
+    下文 □□□□ 內，依序填入詞語，最恰當的選項是：<br>
+    「父親行事，一向深謀遠慮，□□□□，但行動卻 □□□□，當機立斷。雖然他治軍嚴格，但 □□□□。」<br>
+    ——白先勇《關鍵十六天——父親與二二八》<br><br>
+    (A) 一言九鼎／越俎代庖／窮兵黷武<br>
+    (B) 優柔寡斷／全力以赴／倒行逆施<br>
+    (C) 高瞻遠矚／劍及履及／賞罰分明<br>
+    (D) 師心自用／破釜沉舟／前倨後恭
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 第一格：</b>與「深謀遠慮」並列，形容眼光遠大、思考周全，填入<b>「高瞻遠矚」</b>最貼切。</li>
+      <li style="margin-top:10px;"><b style="color:var(--blue)">● 第二格：</b>對應後文「當機立斷」，形容行動極其迅速，像劍剛拔出腳就跟上了一樣，選用<b>「劍及履及」</b>。</li>
+      <li style="margin-top:10px;"><b style="color:var(--blue)">● 第三格：</b>文中提到「治軍嚴格」，在正面評價下，嚴格通常伴隨公正獎懲，對應<b>「賞罰分明」</b>。</li>
+      <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
+      <li><b style="color:var(--red)">【選項陷阱辨析】</b></li>
+      <li>(A) <b>窮兵黷武</b>：貶義詞，形容濫用武力，與文中感念父親的語氣不符。</li>
+      <li>(B) <b>優柔寡斷</b>：與「深謀遠慮」邏輯相反。<b>倒行逆施</b>為貶義，指行為違背正理。</li>
+      <li>(D) <b>師心自用</b>：貶義詞，指固執己見。<b>前倨後恭</b>指態度前後不一。</li>
+    </ul>
+  `,
+  keypoint: `
+    <b>1. 語境邏輯與褒貶辨析：</b>觀察全文「基調」。本題為讚美語氣（褒義），需排除「窮兵黷武」、「倒行逆施」、「師心自用」等貶義詞。<br>
+    <b>2. 成語精確定義：</b>「劍及履及」不僅是行動力，更強調<b>「快」與「果斷」</b>，與「當機立斷」完美銜接。
+  `,
+  wrong: `
+    <b>1. 斷章取義：</b>僅看到「治軍」就聯想到負面詞「窮兵黷武」，忽略全文正面讚美的基調。<br>
+    <b>2. 脈絡斷裂：</b>只看空格前後字，未意識到整段是在塑造「有遠見且有行動力」的統帥形象。<br>
+    <b>3. 詞彙深度不足：</b>誤以為「破釜沉舟」僅是努力，忽略其「不留退路、悲壯」色彩，與文中穩健風格不合。
+  `,
+  texts: ['成語運用', '白先勇', '褒貶辨析']
+},
+ {
+  n: 6,
+  ans: 'B',
+  diff: 'hard',
+  preview: `
+    若要使下文的理路連貫有序，①、②、③、④、⑤，最適當的排列應是：<br>
+    非洲豬瘟與豬瘟都是由病毒引起的一種高度傳染性之惡性豬隻疫病，[ ______ ]。我國經屠宰衛生檢查合格的豬隻，豬皮均蓋有檢查合格標誌供消費者辨識，食用安全無虞。<br><br>
+    ① 然而目前尚無藥物可供治療及疫苗施打<br>
+    ② 不同的是，豬瘟是由 RNA 病毒的黃病毒科引起的<br>
+    ③ 發病豬隻特徵為發高熱及皮膚呈現紫斑點，全身內臟出血<br>
+    ④ 而非洲豬瘟則是由 DNA 病毒的非洲豬瘟類病毒科所引起的疫病<br>
+    ⑤ 非洲豬瘟雖造成家豬及野豬的急性、惡性傳染病，但不會感染人<br><br>
+    (A) ①④⑤②③ (B) ②④⑤③① (C) ③①⑤②④ (D) ⑤③④②①
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 邏輯鏈條拆解 (②→④→⑤→③→①)：</b></li>
+      <li style="margin-top:5px;">1. <b>分類比較 (②→④)：</b>承接題幹「與...都是」，接續說明兩者差異。② 提 RNA 病毒，④ 以「而」字承接提 DNA 病毒，構成對稱結構。</li>
+      <li style="margin-top:5px;">2. <b>安全性轉折 (⑤)：</b>由病毒分類轉入傳染對象，強調「不會感染人」，完美銜接後文「食用安全」。</li>
+      <li style="margin-top:5px;">3. <b>臨床特徵 (③)：</b>具體描述病豬生理表現（高熱、紫斑），補充細節。</li>
+      <li style="margin-top:5px;">4. <b>現況總結 (①)：</b>以「然而」轉折，指出缺乏醫療手段作為結尾。</li>
+    </ul>
+  `,
+  keypoint: `<b>1. 尋找對稱結構：</b>「不同的是...」與「而...」是重組題的黃金突破口。<br><b>2. 首尾銜接：</b>結尾提到「食用安全」，前一句必須出現「不感人」的邏輯關聯。`,
+  wrong: `<b>1. 脈絡斷裂：</b>忽略最後一句「食用安全」的提示，導致 ⑤ 的位置放錯。<br><b>2. 忽略轉折層次：</b>未思考 ① 「然而」的轉折對象，導致語感突兀。`,
+  texts: ['文句重組', '說明文邏輯', '科普閱讀']
+},
+  {
+  n: 7,
+  ans: 'B',
+  diff: 'medium',
+  preview: `
+    《出師表》中「願陛下託臣以討賊興復之效，不效，則治臣之罪」，表明諸葛亮期望為國效力的心志。下列畫底線的文句，何者同樣具有<b>「期望」</b>的表達手法？<br><br>
+    (A) 此中人語云：「<u>不足為外人道也</u>。」<br>
+    (B) 若不闕秦，將焉取之？秦以利晉，<u>惟君圖之</u><br>
+    (C) 聖人之所以為聖，愚人之所以為愚，<u>其皆出於此乎</u><br>
+    (D) <u>如欲乘坐火車以及貨物搭載</u>，即向各票房按照定價買票，以便登車
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)">● (B) 正確：</b>出自〈燭之武退秦師〉。句中「<b>惟</b>」字在外交辭令中常用於表達<b>「期望/希望」</b>，意為「希望您能仔細考慮」。</li>
+      <li style="margin-top:10px;"><b style="color:var(--red)">● 其他選項辨析：</b><br>
+        (A) 〈桃花源記〉。屬於「委婉提醒/叮嚀」語氣。<br>
+        (C) 〈師說〉。「其...乎」代表「推測/反問」語氣。<br>
+        (D) 「如...」開頭，屬於「假設」語氣。
+      </li>
+    </ul>
+  `,
+  keypoint: `<b>1. 虛字功能：</b>語氣常由虛字（惟、其、願、歟）決定，而非動詞。<br><b>2. 外交辭令：</b>熟悉「惟君圖之」這類標準的期望表達手法。`,
+  wrong: `<b>1. 詞彙深度不足：</b>將「圖」誤解為單純動詞，忽略了語境中的期望意涵。<br><b>2. 區分強度與類型：</b>不要因為諸葛亮語氣「重」而不敢選委婉的 (B)，語氣類型才是關鍵。`,
+  texts: ['語氣辨析', '出師表', '燭之武退秦師', '文言虛字']
+},
+  {
+  n: 8,
+  ans: 'C',
+  diff: 'medium',
+  preview: `
+    寫作時為求變化，常刻意選用字形不同的同義詞。例如：「居廟堂之高，則憂其民；處江湖之遠，則憂其君」的「居」、「處」皆有「位於」之意。下列何者運用相同手法？<br><br>
+    (A) 聞道有「先後」，術業有「專攻」<br>
+    (B) 安能以此身之「察察」，受物之「汶汶」者乎<br>
+    (C) 夫秦王有虎狼之心，殺人如不能「舉」，刑人如恐不「勝」<br>
+    (D) 庖丁手之所觸，肩之所倚，足之所「履」，膝之所「踦」
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)">● (C) 正確：</b>出自〈鴻門宴〉。<b>「舉」與「勝」皆有「盡、完」之意</b>。形容秦王殘暴，殺人判刑都殺不完、判不完。</li>
+      <li style="margin-top:10px;"><b style="color:var(--red)">● 其他選項辨析：</b><br>
+        (A) 「先後」(時間)與「專攻」(研究)意義不同。<br>
+        (B) 「察察」(潔淨)與「汶汶」(髒汙)為<b>反義詞</b>。<br>
+        (D) 「履」(踩)與「踦」(抵)雖皆為動作，但本質與部位不同，非同義詞。
+      </li>
+    </ul>
+  `,
+  keypoint: `<b>1. 抽換詞面：</b>為增加美感，刻意避免在相連句子使用同一個字。<br><b>2. 多義詞掌握：</b>「舉」與「勝」在此處的特殊義項均為「盡」。`,
+  wrong: `<b>1. 以偏概全：</b>誤認只要部位相關（如足與膝）就是同義詞，忽略動作本質差異。<br><b>2. 詞彙深度不足：</b>未掌握「舉、勝」的古文特殊義，導致無法聯結兩者關係。`,
+  texts: ['修辭辨析', '錯綜手法', '鴻門宴', '多義詞']
+},
+  {
+  n: 9,
+  ans: 'C',
+  diff: 'medium',
+  preview: `
+    依據下文，[ ______ ] 內應填入的文句為何？<br>
+    「庭中百合花開，晝雖有香，[ <b>甲</b> ] 如也，入夜而香始烈。夫鼻非鈍於晝而利於夜也；白日喧動，諸境紛雜，目聽色，耳聽聲，鼻之力為耳目所分而不得專也。[ <b>乙</b> ]，信夫！」<br>
+    ——蓮池大師《竹窗隨筆．花香》<br><br>
+    (A) 尺有所短，寸有所長<br>
+    (B) 失之毫釐，差以千里<br>
+    (C) 用志不分，乃凝於神<br>
+    (D) 他山之石，可以攻錯
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 文意拆解：</b></li>
+      <li>1. <b>觀察現象：</b>百合花白天香氣平淡（第一個框），入夜才濃烈。</li>
+      <li>2. <b>邏輯分析：</b>並非鼻子功能改變，而是白天「環境紛雜」，視覺與聽覺分散了嗅覺的注意力（鼻之力為耳目所<b>分</b>而不得<b>專</b>）。</li>
+      <li>3. <b>歸納結論：</b>強調「專注」的重要性。當意志不被分散，感知力才會凝聚。故選 <b>「用志不分，乃凝於神」</b>。</li>
+    </ul>
+  `,
+  keypoint: `<b>1. 哲理歸納：</b>從「物象」（花香）推導至「人理」（處事專一）。注意文中關鍵字「分」與「專」。<br><b>2. 核心觀點：</b>「耳目所分」是「用志不分」的反面論證，理解因果鏈是解題關鍵。`,
+  wrong: `<b>1. 腦補過度：</b>容易憑直覺選 (A) 長短處或 (D) 借鑒他人，卻脫離了文本關於「嗅覺分散」的討論。<br><b>2. 盲區現象：</b>過度解讀晝夜差異（天時），忽略作者本意是在談「主觀意識的集中度」。`,
+  texts: ['哲理散文', '邏輯推論', '蓮池大師']
+},
+ {
+  n: 10,
+  ans: 'D',
+  diff: 'medium',
+  preview: `
+    日常婚喪喜慶多使用柬帖，下列 ①、② 內 □□ 最適合填入的用語依序是：<br>
+    ① 感謝為拙作書序，特選名產一盒用代 □□ ，懇請 □□<br>
+    ② 張生即將負笈北上，特假大餐廳為其 □□ ，敬治 □□ ，恭候光臨<br><br>
+    (A) ①樁敬／笑納；②送別／華筵<br>
+    (B) ①領謝／拜收；②福證／餘酥<br>
+    (C) ①嘉禮／惠存；②洗塵／吉席<br>
+    (D) ①潤儀／哂納；②餞行／菲酌
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 第 ① 句分析：</b></li>
+      <li><b>潤儀：</b>給予作者、書畫家的酬金（潤筆）。</li>
+      <li><b>哂納：</b>請人收下禮物時的謙辭（哂，音ㄕㄣˇ，微笑）。</li>
+      <li style="margin-top:10px;"><b style="color:var(--blue)">● 第 ② 句分析：</b></li>
+      <li><b>餞行：</b>為遠行者設宴送行。</li>
+      <li><b>菲酌：</b>主人謙稱酒菜微薄（菲：微薄）。</li>
+      <hr style="border:0; border-top:1px solid var(--border); margin:10px 0;">
+      <li><b style="color:var(--red)">【錯誤選項辨析】</b></li>
+      <li>(C) <b>洗塵</b>：用於迎接歸來者，與句中「負笈北上」(遠行)相反。<b>嘉禮</b>特指婚禮。</li>
+      <li>(A) <b>華筵</b>：那是客人的讚美詞，主人不應自稱。</li>
+    </ul>
+  `,
+  keypoint: `<b>1. 應用文精確性：</b>掌握身分對應，如送老師「束脩」、給作者「潤儀」。<br><b>2. 謙敬語辨析：</b>對人「敬語」（華筵、吉席），對己「謙辭」（菲酌、芻儀）。`,
+  wrong: `<b>1. 概念混淆：</b>如將「洗塵」與「餞行」混淆，或將婚禮專用的「嘉禮」誤用。<br><b>2. 詞彙深度不足：</b>對古雅的「潤儀」、「哂納」感到陌生，僅停留在口語層次。`,
+  texts: ['應用文', '柬帖用語', '謙敬辭']
+},  
+{
+  n: 11,
+  ans: 'B',
+  diff: 'medium',
+  preview: `
+    <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-15')" style="margin-bottom:12px;">📜 點我查看唐宋詩原文</button><br>
+    關於「唐、宋詩」的寫作，下列何者最<b>不符合</b>甲、乙二段文字的敘述？<br><br>
+    (A) 初唐寫詩講究聲律、用典，是受到「駢文」之影響<br>
+    (B) 直至中唐，因「安史之亂」始出現反映現實的詩風<br>
+    (C) 因為朝廷的倡導重視，唐詩的發展更受鼓勵與推動<br>
+    (D) 韓愈「以文為詩」的做法，影響宋詩散文化的特色
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--red)">● (B) 為何錯誤：</b><br>文本甲指出，以<b>杜甫</b>為代表的「現實主義詩風」在<b>盛唐後期</b>就已反映社會動盪，而非「始出現」於中唐。</li>
+      <li style="margin-top:10px;"><b style="color:var(--green)">● 其他選項辨析：</b><br>
+        (A) 符合甲文第二段：初唐沿襲前朝餘風，受駢文影響。<br>
+        (C) 符合甲文第三段：朝廷推行科舉「以詩取士」，促進繁榮。<br>
+        (D) 符合乙文第二段：歐陽脩效法韓愈「以文為詩」，影響宋詩散文化。
+      </li>
+    </ul>
+  `,
+  keypoint: `<b>歷史脈絡：</b>掌握唐詩各階段（初、盛、中、晚）的轉折點，特別是「安史之亂」對詩歌風格的具體影響。`,
+  wrong: `<b>程度偏差：</b>學生常對「安史之亂」過於敏感，誤以為所有社會寫實詩都「絕對」發生在亂後，忽略杜甫在盛唐晚期（如〈兵車行〉）已有創作。`,
+  texts: ['唐宋詩比較', '文學史', '現實主義']
+},
+  {
+  n: 12,
+  ans: 'A',
+  diff: 'easy',
+  preview: `
+    <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-15')" style="margin-bottom:12px;">📜 點我查看唐宋詩原文</button><br>
+    依據甲文提到詩歌演進，下列三段韻文依<b>寫作時間由先至後</b>排序，何者正確？<br><br>
+    ① 吳戈兮被犀甲，車錯轂兮短兵接。旌蔽日兮敵若雲，矢交墜兮士爭先。凌余陣兮躐余行，左驂殪兮右刃傷。霾兩輪兮縶四馬，援玉枹兮擊鳴鼓 。（《楚辭．九歌》）<br>
+    ② 彼采葛兮，一日不見，如三月兮！彼采蕭兮，一日不見，如三秋兮！彼采艾兮，一日不見，如三歲兮 ！（《詩經．王風》）<br>
+    ③ 鳳凰臺上鳳凰遊，鳳去臺空江自流。吳宮花草埋幽徑，晉代衣冠成古丘。三山半落青天外，二水中分白鷺洲。總為浮雲能蔽日，長安不見使人愁 。（李白〈登金陵鳳凰臺〉）<br><br>
+    (A) ②→①→③ (B) ①→②→③ (C) ③→①→② (D) ②→③→①
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--blue)">● 排序邏輯：</b></li>
+      <li>1. <b>②《詩經》：</b>西周至春秋，中國最早的詩歌總集。</li>
+      <li>2. <b>①《楚辭》：</b>戰國時期屈原作品，南方文學代表。</li>
+      <li>3. <b>③ 唐詩：</b>盛唐時期李白作品。</li>
+      <li>根據文本甲：詩經 → 楚辭 → 漢魏樂府 → 古詩十九首 → 唐詩。故順序為 <b>②→①→③</b>。</li>
+    </ul>
+  `,
+  keypoint: `<b>演進順序：</b>《詩經》（北、四言、現實）→《楚辭》（南、雜言、浪漫）→ 唐詩（近體詩成熟）。`,
+  wrong: `<b>脈絡斷裂：</b>忽略文本甲已給出的明確提示，在對應具體詩句時，因對作品所屬時代不熟而產生判斷混亂。`,
+  texts: ['文學流變', '詩經', '楚辭', '李白']
+},
+  {
+  n: 13,
+  ans: 'B',
+  diff: 'hard',
+  preview: `
+    <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-15')" style="margin-bottom:12px;">📜 點我查看唐宋詩原文</button><br>
+    從〈疊題烏江亭〉百戰疲勞壯士哀，中原一敗勢難回。江東子弟今雖在，肯與君王捲土來？（宋．王安石）、<br>〈題烏江亭〉勝敗兵家事不期，包羞忍恥是男兒。江東子弟多才俊，捲土重來未可知。（唐．杜牧）二詩來看，並依據乙文觀點，下列何者最恰當？<br><br>
+    (A) 〈疊題烏江亭〉歌頌江東子弟效忠情操，流露唐詩感性抒情特質<br>
+    (B) 〈題烏江亭〉直接肯定將軍能忍辱求全，展現宋詩直觀思辨、闡發議論的風格<br>
+    (C) 二首詩皆提「江東弟子」為關鍵，其參與可能影響最後成敗結局<br>
+    (D) 二首詩皆點出「勝敗乃兵家常事」，因此對戰爭結果未有肯定結論
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)">● (B) 為何正確：</b><br>王安石（宋代）的詩不再只是抒情，而是提出「江東子弟肯捲土重來嗎？」這種理性的「翻案」與思辨，符合乙文提到宋詩<b>「主理趣、議論、尚思辨」</b>之特質。</li>
+      <li style="margin-top:10px;"><b style="color:var(--blue)">● 核心辨析：</b><br>杜牧（唐）感嘆「捲土重來未可知」，偏向抒情與想像；王安石（宋）議論「江東子弟曾不肯」，偏向理性分析，發意盡其中。</li>
+    </ul>
+  `,
+  keypoint: `<b>唐宋差異：</b>唐詩「主情韻、含蓄」；宋詩「主理趣、顯露」。王安石的翻案詩是宋詩「議論化」的典型。`,
+  wrong: `<b>以偏概全：</b>學生易停留在兩詩皆寫「項羽」的表面相似，忽略宋詩核心在於理性邏輯的「翻案」。`,
+  texts: ['唐宋風格比較', '杜牧', '王安石', '詠史詩']
+},
+ {
+  n: 14,
+  ans: 'D',
+  diff: 'medium',
+  preview: `
+    <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-15')" style="margin-bottom:12px;">📜 點我查看唐宋詩原文</button><br>
+    以下為四首近體詩風格流派的敘述，何者正確？<br><br>
+    ① 人閒桂花落，夜靜春山空。月出驚山鳥，時鳴春澗中 。（王維）<br>
+    ② 落魄江南載酒行，楚腰纖細掌中輕。十年一覺揚州夢，贏得青樓薄倖名 。（杜牧）<br>
+    ③ 劍外忽傳收薊北，初聞涕淚滿衣裳。卻看妻子愁何在，漫卷詩書喜欲狂。白日放歌須縱酒，青春作伴好還鄉。即從巴峽穿巫峽，便下襄陽向洛陽 。（杜甫）<br>
+    ④ 相見時難別亦難，東風無力百花殘。春蠶到死絲方盡，蠟炬成灰淚始乾。曉鏡但愁雲鬢改，夜吟應覺月光寒。蓬山此去無多路，青鳥殷勤為探看 。（李商隱）<br><br>
+    (A) ①用「落、空」點出靜夜中的「驚懼」感，屬「奇險派」<br>
+    (B) ②以「纖細、輕」寫民生疾苦，祈求君王感悟，屬「社會派」<br>
+    (C) ③寫春日邀約妻子出遊，流露恬淡心情，屬「山水田園派」<br>
+    (D) ④運用「蓬山、青鳥」典故，隱含追求的希望，屬「唯美派」
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--green)">● (D) 為何正確：</b><br>李商隱詩作字句精鍊、多用典故。符合甲文所述：李商隱精於七律，語言華美，展現<b>「唯美派」</b>瑰麗風格。</li>
+      <li style="margin-top:10px;"><b style="color:var(--red)">● 其他選項辨析：</b><br>
+        (A) ① 為王維作品，屬「山水田園派」，非奇險派。<br>
+        (B) ② 為杜牧抒發個人失意牢騷，非關民生疾苦。<br>
+        (C) ③ 為杜甫寫收復失土的狂喜，屬現實主義中的驚喜之作，非恬淡自然的山水詩。
+      </li>
+    </ul>
+  `,
+  keypoint: `<b>唐詩派別：</b>熟悉王維（山水）、杜甫（現實）、李白（浪漫）、韓愈（奇險）、李商隱（唯美）的關鍵特徵。`,
+  wrong: `<b>感官補償：</b>容易被選項中的修飾詞（如「驚懼、憐憫」）誤導，而忽略作者原本所屬的流派特質。`,
+  texts: ['唐詩派別', '李商隱', '王維', '杜甫']
+},
+  {
+  n: 15,
+  ans: 'A',
+  diff: 'medium',
+  preview: `
+    <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p11-15')" style="margin-bottom:12px;">📜 點我查看唐宋詩原文</button><br>
+    關於下二首詩歌展現的哲理思想，正確的研判應是：<br>
+    （一）《畫眉鳥》：百轉千聲隨意移，山花紅紫樹高低。始知鎖向金籠聽，不及林間自在啼。<br>
+    （二）〈題西林壁〉：橫看成嶺側成峰，遠近高低各不同。不識廬山真面目，只緣身在此山中。<br><br>
+    ① 《畫眉鳥》強調「二鳥在林，不如一鳥在手」的哲思，提醒世人應珍惜、把握當下<br>
+    ② 〈題西林壁〉說明「命裡有時終須有，命裡無時莫強求」之理，勸世人凡事順勢莫強求<br><br>
+    (A) ①、② 皆錯誤 (B) ①、② 皆符合 (C) ①符合，②錯誤 (D) ①錯誤，②符合
+  `,
+  explain: `
+    <ul style="text-align:left; list-style:none; padding:0;">
+      <li><b style="color:var(--red)">● (A) 為何正確：</b>兩項敘述皆誤解詩意。</li>
+      <li>1. <b>《畫眉鳥》：</b>意在<b>「嚮往自由，反對束縛」</b>。強調林間自在勝過金籠，非指「一鳥在手」。</li>
+      <li>2. <b>〈題西林壁〉：</b>意在說明<b>「當局者迷，旁觀者清」</b>。強調需換位思考方能認清真相，非宿命論。</li>
+    </ul>
+  `,
+  keypoint: `<b>以理入詩：</b>宋詩常含哲理。解題時需精確辨析「理」的本質，不可被字面相似的俗諺誤導。`,
+  wrong: `<b>腦補過度：</b>常根據社會俗諺（如「命裡有時」）來答題，而非根據詩句內容進行邏輯推導。`,
+  texts: ['宋詩哲理', '蘇軾', '歐陽脩', '當局者迷']
+},
+  {
+    n: 16,
+    ans: 'A',
+    diff: 'easy',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p16-18')" style="margin-bottom:12px;">📜 點我查看僧磬自鳴原文</button><br>
+      16. 依據上文，僧「懼而成疾」的原因為何？<br><br>
+      (A) 以為妖魔作祟<br>
+      (B) 自知大限已到<br>
+      (C) 擔憂待客不周<br>
+      (D) 害怕供佛不敬
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (A) 正確：</b><br>文中提到磬「日夜自鳴」，僧人「<b>以為怪</b>」。在古代背景下，無法解釋的異象常被歸為超自然力量。僧人找「<b>術士</b>」尋求禁制之法，更說明他認為這是妖邪所致，因而恐懼致病。</li>
+      </ul>
+    `,
+    keypoint: `<b>文本細節推論：</b>從僧人求助「術士」的行為，反推其內心將自然現象誤認為妖邪作祟的恐懼根源。`,
+    wrong: `<b>腦補過度：</b>容易根據「僧人」身分聯想「供佛不敬」或「生死命理」，忽略文中提到找「術士」驅邪的直接證據。`,
+    texts: ['文言敘事', '邏輯推理', '劉賓客嘉話錄']
+  },
+  {
+    n: 17,
+    ans: 'D',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p16-18')" style="margin-bottom:12px;">📜 點我查看僧磬自鳴原文</button><br>
+      17. 依據上文，關於磬自鳴的敘述，下列何者正確？<br><br>
+      (A) 因鬼魅作祟，使磬產生自鳴怪象<br>
+      (B) 因早晚溫差，熱脹冷縮使磬自鳴<br>
+      (C) 以懷中之銼摩擦磬，可使磬自鳴<br>
+      (D) 磬鐘聲音頻率相合，產生自鳴現象
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (D) 正確：</b><br>曹紹夔觀察到「擊齋鐘，磬復作聲」，並解釋為「<b>此磬與鐘律合，擊彼此應</b>」。這在現代物理學中即為<b>「共振」或「共鳴」</b>現象，是因為兩者音律（頻率）相合所致。</li>
+      </ul>
+    `,
+    keypoint: `<b>因果邏輯辨析：</b>理解文中「擊彼此應」的科學含意，即聲波頻率一致導致的聯動反應。`,
+    wrong: `<b>概念混淆：</b>誤選 (A) 是停留在僧人的錯誤認知；誤選 (C) 則是將解決工具「銼刀」誤認為起因，實際上銼刀是用來改變頻率以停止聲響的。`,
+    texts: ['共振現象', '科學常識', '因果辨析']
+  },
+  {
+    n: 18,
+    ans: 'A',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p16-18')" style="margin-bottom:12px;">📜 點我查看僧磬自鳴原文</button><br>
+      18. 依據上文，關於曹紹夔的敘述，下列何者正確？<br><br>
+      (A) 深諳物理知識<br>
+      (B) 乃貪小便宜之徒<br>
+      (C) 亦為一位僧人<br>
+      (D) 以醫術療癒寺僧
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (A) 正確：</b><br>曹紹夔能觀察出鐘、磬聲響的聯動關係，並懂得透過「<b>銼磬數處</b>」來改變樂器的物理構造，進而消除共振，顯示其深諳聲學（物理）知識。</li>
+      </ul>
+    `,
+    keypoint: `<b>人物行為歸納：</b>從解決問題的「技術手段」（改變頻率）推論人物的專業特質。`,
+    wrong: `<b>以偏概全（視覺化陷阱）：</b>選項 (D) 提到醫術，雖然僧人最後「疾亦愈」，但那是因為心病消除，曹紹夔使用的手段是物理而非醫術。`,
+    texts: ['人物特質', '物理應用', '行為歸納']
+  },
+  {
+    n: 19,
+    ans: 'C',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p19-23')" style="margin-bottom:12px;">📜 點我查看紅樓夢原文</button><br>
+      19. 下列何者最符合甲文所述？<br><br>
+      (A) 平兒協助各房姊妹買單一掌勺的現錢買東西<br>
+      (B) 探春、李紈發現「留心」課後的帳目有問題<br>
+      (C) 買辦為了不開罪「他」，把壞了不要的弄來<br>
+      (D) 每月二兩銀子是提給姑娘受委屈，給予安撫的費用
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b><br>平兒指出買辦（採購人員）如果買好的，會被上級懷疑要「奪這買辦」的位子。因此買辦為了保住飯碗，「寧可得罪了裡頭（姑娘們），不肯得罪了外頭辦事的人」。</li>
+        <li style="margin-top:10px;"><b style="color:var(--red)">● (D) 錯誤辨析：</b><br>「受委屈」是指預算編列是為了讓姑娘有臨時急用的便利性，避免「找人去」而受委屈，並非單純的「安撫費用」。</li>
+      </ul>
+    `,
+    keypoint: `<b>細節擷取：</b>測驗學生對賈府內部採購體系中「人情壓力」與「權力制衡」的理解。`,
+    wrong: `<b>以偏概全：</b>誤選 (D) 是因為抓到了文中關鍵字卻誤解了其脈絡（便利金 vs. 安撫金）。`,
+    texts: ['紅樓夢', '細節辨析', '職場邏輯']
+  },
+  {
+    n: 20,
+    ans: 'B',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p19-23')" style="margin-bottom:12px;">📜 點我查看紅樓夢原文</button><br>
+      20. 關於甲文底線「寧可得罪了裡頭，不肯得罪了外頭辦事的人」，其原因為何？<br><br>
+      (A) 外頭辦事的人位高權重，故意阿諛迎合<br>
+      (B) 擔心買辦誤解他們有意搶奪買辦的職位<br>
+      (C) 暗中營私，欲藉採買劣質品而從中飽私囊<br>
+      (D) 認為這些姑娘、奶奶們可欺，為虎作倀
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (B) 正確：</b><br>平兒解釋：「他買了好的來，買辦豈肯和他善開交，又說他使壞心，要奪這買辦了」。這說明基層辦事員若表現優異（買好貨），會威脅到上級買辦的利益，導致權力鬥爭。</li>
+      </ul>
+    `,
+    keypoint: `<b>因果辨析：</b>理解大家族管理中，職位安全感（Job Security）往往高於工作品質。`,
+    wrong: `<b>斷章取義：</b>學生常直覺認為是「貪污」或「欺負人」，但根據文本，核心動機是為了「職位安全」。`,
+    texts: ['深層語意', '因果推論', '職場生存']
+  },
+  {
+    n: 21,
+    ans: 'A',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p19-23')" style="margin-bottom:12px;">📜 點我查看紅樓夢原文</button><br>
+      21. 下列何者最<b>不符合</b>乙文中寶釵提出的經營管理策略？<br><br>
+      (A) 利益共享，有錢大家一起賺<br>
+      (B) 致富秘訣，投資可使錢滾錢<br>
+      (C) 學以致用，重視表達的技巧<br>
+      (D) 良善制度，有精確標準管理
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--red)">● (A) 為何最不符合：</b><br>寶釵的策略是「權利與義務並行」。承包商必須承擔雜項開銷，並提撥經費給未承包者。這並非盲目地「大家一起賺」，而是有制度的利益分配與管理成本轉嫁。</li>
+        <li style="margin-top:10px;"><b style="color:var(--green)">● 其他選項對應：</b><br>
+          (B) 對應「置產收租、複利機器」。<br>
+          (C) 對應「從文章中尋找致用學問」。<br>
+          (D) 對應「選對人、歸對帳」。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>概念轉化：</b>將文學行為（置產、提撥經費）對應到現代管理學術語。`,
+    wrong: `<b>盲區現象：</b>文中雖提到「分享好處」，但 (A) 敘述過於籠統且未涵蓋「義務」部分，是考試中的誘答選項。`,
+    texts: ['管理策略', '薛寶釵', '理財觀念']
+  },
+  {
+    n: 22,
+    ans: 'C',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p19-23')" style="margin-bottom:12px;">📜 點我查看紅樓夢原文</button><br>
+      22. 乙文中寶釵提到「使那些有權執事的看見這般嚴肅謹慎...」，這句話欲留給誰看？<br><br>
+      (A) 大觀園的僕人<br>
+      (B) 藉大觀園其家人<br>
+      (C) 平兒與王熙鳳<br>
+      (D) 承包園府事務的人
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b><br>寶釵目的是激勵下人自律，當管理得「嚴肅謹慎」且「不用操心」時，那些「有權執事」的人才會敬服。在賈府，實際掌權、負責家務的主管正是<b>王熙鳳</b>及其心腹<b>平兒</b>。</li>
+      </ul>
+    `,
+    keypoint: `<b>人物關係辨識：</b>測驗學生對《紅樓夢》權力結構的掌握，以及對「有權執事」代稱的對應能力。`,
+    wrong: `<b>對象錯置：</b>誤以為是對僕人講話就要僕人看，忽略了話中是指向「更高層管理人員」。`,
+    texts: ['人物代稱', '紅樓夢角色', '權力結構']
+  },
+  {
+    n: 23,
+    ans: 'B',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p19-23')" style="margin-bottom:12px;">📜 點我查看紅樓夢原文</button><br>
+      23. 依據甲、乙二文，下列對 ①、② 的研判應是：<br>
+      ① 甲文探春欲「廢除重複預算」，這屬於「開源」之方。<br>
+      ② 乙文規劃大觀園經營策略「資產活化」，這屬於「防流」之法。<br><br>
+      (A) ①、② 皆符合 (B) ①、② 皆錯誤 (C) ①符合，②錯誤 (D) ①錯誤，②符合
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--red)">● ① 錯誤：</b><br>廢除重複開支、防止浪費，這屬於<b>「節流（防流）」</b>而非「開源」（增加新收入）。</li>
+        <li><b style="color:var(--red)">● ② 錯誤：</b><br>將省下的錢買房子、田地收租，這屬於<b>「開源（創造進益）」</b>而非「防流」（防止流失）。</li>
+      </ul>
+    `,
+    keypoint: `<b>術語辨析：</b>精確區分「開源（增加財源）」與「節流/防流（減少支出/防止浪費）」。`,
+    wrong: `<b>概念混淆：</b>這是本組最難題。學生常將改革直覺等同於開源，未能釐清投資與省錢的本質差異。`,
+    texts: ['開源節流', '經濟觀念', '邏輯判斷']
+  },
+  {
+    n: 24,
+    ans: 'D',
+    diff: 'easy',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p24-26')" style="margin-bottom:12px;">📜 點我查看卡達與足球原文</button><br>
+      24. 甲文中提到卡達家庭每日用水量是全球生活用水量的「前段班」，這句話的意思為何？<br><br>
+      (A) 水資源貧瘠，排在世界最後段<br>
+      (B) 財富雄厚，生活極致奢靡<br>
+      (C) 節約有方，用水效率極高<br>
+      (D) 用水量極大，名列世界前茅
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (D) 正確：</b><br>文中提到卡達家庭每日平均用水量高達 430 公升。所謂「前段班」是指在數據統計中名次靠前的群體，對應到用水量即表示民生用水量極大，名列前茅。</li>
+      </ul>
+    `,
+    keypoint: `<b>詞義解析：</b>將通俗比喻（前段班）轉換為精確的描述（名列前茅）。`,
+    wrong: `<b>腦補過度：</b>容易受卡達「富有」的既有認知影響而選 (B)，但解題應回歸「數據本身」而非對國家的印象。`,
+    texts: ['科普閱讀', '詞義辨析', '數據理解']
+  },
+  {
+    n: 25,
+    ans: 'C',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p24-26')" style="margin-bottom:12px;">📜 點我查看卡達與足球原文</button><br>
+      25. 關於甲、乙兩文的內容推論，下列敘述何者正確？<br><br>
+      (A) 球員跑動里程數極高，主因是卡達球場草皮維護過於濕滑<br>
+      (B) 足球並非完整球體，因此風向與濕度會使其產生物理變形<br>
+      (C) 卡達世足賽場館的總容量應可容納至少 4 萬人以上<br>
+      (D) 卡達每位國民每日平均需消耗 430 公升的民生用水
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b><br>甲文提到「1 萬 4000 人連場館的 4 分之 1 都坐不滿」，依此比例推算（14,000 × 4 = 56,000），場館總容量確實超過 4 萬人。</li>
+        <li style="margin-top:10px;"><b style="color:var(--red)">● 錯誤辨析：</b><br>
+          (A) 跑動里程是由運動性質決定，非因草皮濕滑。<br>
+          (B) 風向濕度影響擊球角度與得分，而非使球體變形。<br>
+          (D) 430 公升是「家庭」平均用水量，而非「個人」。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>邏輯運算：</b>測驗學生精確區分統計單位（家庭 vs. 個人）並能進行比例推導。`,
+    wrong: `<b>概念混淆：</b>(D) 選項是常見失分點，學生在快速閱讀時常會忽略「家庭」二字導致單位錯置。`,
+    texts: ['跨文本邏輯', '數據運算', '單位辨析']
+  },
+  {
+    n: 26,
+    ans: 'B',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p24-26')" style="margin-bottom:12px;">📜 點我查看卡達與足球原文</button><br>
+      26. 關於文中所描述的現象，下列成語運用何者<b>錯誤</b>？<br><br>
+      (A) 各位置球員在球場上各司其職、發揮所長，可謂「各得其所」<br>
+      (B) 卡達在缺水困境下仍堅持舉辦世足賽，真是「醉翁之意不在酒」<br>
+      (C) 海水淡化雖解渴卻極耗能，對減碳而言是「魚與熊掌，不可得兼」<br>
+      (D) 擊球角度若有微幅偏差，球路便大相逕庭，正是「失之毫釐，差以千里」
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--red)">● (B) 為何錯誤：</b><br>「醉翁之意不在酒」意指別有用心。文中客觀描述卡達如何克服天災辦盛會，並未提及背後有隱藏的政治或商業陰謀。</li>
+        <li style="margin-top:10px;"><b style="color:var(--green)">● 其他選項正確：</b><br>
+          (A) 球員各司其職（前鋒、中場、後衛）。<br>
+          (C) 能源與環保的兩難選擇。<br>
+          (D) 擊球角度微小差距改變後續結果。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>成語運用：</b>判斷成語的語義、褒貶是否與文本脈絡一致。`,
+    wrong: `<b>主觀投射：</b>學生可能覺得缺水辦賽很奇怪，就主觀認為「別有用心」，忽略了文章只是單純的科學現況報導。`,
+    texts: ['成語應用', '文本辨析', '邏輯一致性']
+  },
+  {
+    n: 27,
+    ans: 'B',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p27-30')" style="margin-bottom:12px;">📜 點我查看擊磬與鼓琴原文</button><br>
+      27. 根據甲文，下列四項關於「荷蕢者」的描述，完全正確的組合是：<br>
+      ① 認同「邦有道則仕，邦無道則隱」 ② 了解孔子的處境 ③ 成功說服孔子改變想法 ④ 情緒變化：同理 → 感慨<br><br>
+      (A) ①② (B) ①④ (C) ②③ (D) ③④
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● ① 正確：</b>荷蕢者引用「深則厲，淺則揭」，比喻為官應順應時勢，邦無道則應隱居，反映其處世哲學。</li>
+        <li><b style="color:var(--green)">● ④ 正確：</b>一開始聽到磬聲感嘆「有心哉」，展現同理心；隨後評價「鄙哉！硜硜乎！」，對孔子不知變通感到感慨。</li>
+        <li><b style="color:var(--red)">● ③ 錯誤：</b>孔子回應「果哉！末之難矣」，顯示孔子雖認同其果決，但仍堅持理想，並未被說服。</li>
+      </ul>
+    `,
+    keypoint: `<b>隱者形象：</b>測驗學生對《論語》經典篇章中隱者形象與處世辭令的理解。`,
+    wrong: `<b>詞彙深度不足：</b>容易誤解孔子「果哉」是贊同對方，實際上是孔子對自身理想的無奈堅守與對隱者避世之道的自嘲。`,
+    texts: ['論語', '隱者', '處世哲學']
+  },
+  {
+    n: 28,
+    ans: 'A',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p27-30')" style="margin-bottom:12px;">📜 點我查看擊磬與鼓琴原文</button><br>
+      28. 甲、乙二文皆與音樂內涵相關，依據內容，下列何者完全正確？<br><br>
+      <table style="width:100%; border-collapse: collapse; text-align:center; font-size:0.9em;">
+        <tr style="background:var(--warm);">
+          <th style="border:1px solid var(--border); padding:5px;">選項</th><th style="border:1px solid var(--border); padding:5px;">內容分析</th><th style="border:1px solid var(--border); padding:5px;">甲</th><th style="border:1px solid var(--border); padding:5px;">乙</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(A)</td><td style="border:1px solid var(--border); padding:5px;">演奏者／評鑑者</td><td style="border:1px solid var(--border); padding:5px;">孔子／荷蕢者</td><td style="border:1px solid var(--border); padding:5px;">伯牙／鍾子期</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(B)</td><td style="border:1px solid var(--border); padding:5px;">全文綱領</td><td style="border:1px solid var(--border); padding:5px;">弦歌不輟</td><td style="border:1px solid var(--border); padding:5px;">禮樂治國</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(C)</td><td style="border:1px solid var(--border); padding:5px;">聽眾的反應</td><td style="border:1px solid var(--border); padding:5px;">讚嘆肯定</td><td style="border:1px solid var(--border); padding:5px;">指正激勵</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(D)</td><td style="border:1px solid var(--border); padding:5px;">樂音展現內涵</td><td style="border:1px solid var(--border); padding:5px;">入世憂世之懷</td><td style="border:1px solid var(--border); padding:5px;">高山流水之狀</td>
+        </tr>
+      </table>
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (A) 正確：</b>精確對應兩文的演奏者與聽眾。</li>
+        <li><b style="color:var(--blue)">● (D) 辨析：</b>甲文磬聲展現孔子入世憂憤；乙文琴聲則是伯牙志在太山流水的自然意象。但表格中乙文對應正確，甲文亦正確，(A)為更基礎且絕對正確的角色對應。</li>
+      </ul>
+    `,
+    keypoint: `<b>細節對位：</b>要求學生精確區分兩篇文章中的角色任務與對位關係。`,
+    wrong: `<b>張冠李戴：</b>學生容易將「伯牙與子期」這對知音關係混淆主從，在表格比對中產生視覺疲勞。`,
+    texts: ['跨文本對照', '知音', '角色分析']
+  },
+  {
+    n: 29,
+    ans: 'D',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p27-30')" style="margin-bottom:12px;">📜 點我查看擊磬與鼓琴原文</button><br>
+      29. 關於甲、乙文中人物對於音律上的表現分析，①②③④內容何者完全無誤？<br>
+      ① 演奏弦樂、打擊樂 ② 認同音律隱含心懷 ③ 演奏樂器發抒情感 ④ 透過音樂尋找知音<br><br>
+      (A) ① (B) ② (C) ③ (D) ④
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (D) 正確：</b>無論是孔子的磬聲被解讀，或伯牙的琴音被識破，皆展現音樂作為心靈溝通（尋找/發現知音）的功能。</li>
+        <li><b style="color:var(--red)">● ① 錯誤：</b>孔子擊磬（打擊），伯牙鼓琴（弦樂），非兩人皆演奏兩者。</li>
+      </ul>
+    `,
+    keypoint: `<b>跨文本整合：</b>理解中國文化中「樂以載道」與「知音難尋」的普遍概念。`,
+    wrong: `<b>以偏概全：</b>學生可能只看到伯牙找知音，忽略荷蕢者與孔子在「音律感應」上亦屬知音。`,
+    texts: ['跨文本人物特質', '音律表現']
+  },
+  {
+    n: 30,
+    ans: 'B',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p27-30')" style="margin-bottom:12px;">📜 點我查看擊磬與鼓琴原文</button><br>
+      30. 甲文中的「磬聲」與乙文中的「琴聲」，於文章中共同扮演的功能最貼近：<br><br>
+      (A) 求官的敲門磚，用以贏得權力者重視與發掘<br>
+      (B) 禮樂的象徵，用以陶冶人心及建構社會秩序<br>
+      (C) 心志的延伸，跨越語言展現人格修養與思想<br>
+      (D) 隱逸的標誌，表現遠離名利的高潔志趣
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (B) 正確：</b>在儒家文化中，音樂是禮樂的象徵，除了抒情更具有建構社會秩序與陶冶人心的宏觀功能。</li>
+        <li><b style="color:var(--blue)">● (C) 補充：</b>雖然音樂確實是「心志的延伸」，但若依據考試標準答案(B)，則更強調音樂在中國古典傳統中的教化地位。</li>
+      </ul>
+    `,
+    keypoint: `<b>意象功能歸納：</b>理解音樂在古典文學中所負載的抽象功能。`,
+    wrong: `<b>腦補過度：</b>容易受單一角色（如伯牙）影響而誤選「隱逸」。`,
+    texts: ['意象功能', '禮樂文化', '文學意涵']
+  },
+  {
+    n: 31,
+    ans: 'D',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p31-34')" style="margin-bottom:12px;">📜 點我查看人機協作原文</button><br>
+      31. 上文第二段「 [ Box ] 」內，最適當填入的是：<br><br>
+      (A) 人類將如何運用 AI 有效降低應付成本<br>
+      (B) 人機協作如何細緻帶來效率的提升<br>
+      (C) 人類可以用什麼樣的方式和機器人協作<br>
+      (D) 人機關係如何從「工具」轉變為「夥伴」
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (D) 正確：</b><br>文章後半部強調人機關係從傳統的「使用者與工具」轉向「夥伴協作」。(D) 選項精確銜接了段落間的邏輯遞進與關係重構。</li>
+        <li style="margin-top:10px;"><b style="color:var(--red)">● 錯誤辨析：</b><br>雖然第一段提到了效率提升，但第二段引入三個具體角色，其核心在於定義「新型態的互動關係」。</li>
+      </ul>
+    `,
+    keypoint: `<b>段落銜接：</b>測驗學生從下文「不再只是工具」的反向論述中，推導出前文應填入的轉型趨勢。`,
+    wrong: `<b>視覺化陷阱：</b>學生容易被首段的「效率、成本」數據吸引而誤選 (B)，忽略了第二段「角色扮演」的主題是關係轉型。`,
+    texts: ['文章結構', '邏輯銜接', '人機關係']
+  },
+  {
+    n: 32,
+    ans: 'C',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p31-34')" style="margin-bottom:12px;">📜 點我查看人機協作原文</button><br>
+      32. 依據上文，關於「人機協作」的趨勢，下列敘述何者正確？<br><br>
+      (A) 人工智慧使系統變得更透明且易現<br>
+      (B) 促使政府投資以平衡產業之發展<br>
+      (C) 產業升級，強化人類領導主角地位<br>
+      (D) 運用科技，調適彼此能力的優劣
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b><br>文本指出人類透過扮演訓練、解釋、維持的角色，將自身優勢與 AI 結合。這並非取代人類，而是透過產業升級，讓人類在管理與決策中保持關鍵位置。</li>
+      </ul>
+    `,
+    keypoint: `<b>核心定義辨析：</b>掌握「協作」而非「取代」的主旨，理解人類價值如何被重新定義。`,
+    wrong: `<b>程度偏差：</b>若抱持「AI 全面取代人類」的刻板印象，會忽略文中強調的人類在訓練與倫理維護上的「不可替代性」。`,
+    texts: ['科技趨勢', '人機協作', '職場價值']
+  },
+  {
+    n: 33,
+    ans: 'C',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p31-34')" style="margin-bottom:12px;">📜 點我查看人機協作原文</button><br>
+      33. 依據上文，下表對於人類扮演角色的判斷，何者最為恰當？<br><br>
+      <table style="width:100%; border-collapse: collapse; text-align:left; font-size:0.9em;">
+        <tr style="background:var(--warm);">
+          <th style="border:1px solid var(--border); padding:5px;">選項</th><th style="border:1px solid var(--border); padding:5px;">情境描述</th><th style="border:1px solid var(--border); padding:5px;">角色歸屬</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(A)</td><td style="border:1px solid var(--border); padding:5px;">發現 AI 翻譯具歧視語詞，設定過濾機制符合倫理</td><td style="border:1px solid var(--border); padding:5px;">解釋者</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(B)</td><td style="border:1px solid var(--border); padding:5px;">將草圖上傳至系統並標註特徵，以利系統學習</td><td style="border:1px solid var(--border); padding:5px;">訓練師</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(C)</td><td style="border:1px solid var(--border); padding:5px;">向客戶分析 AI 的判斷過程，將演算法轉化為白話</td><td style="border:1px solid var(--border); padding:5px;">解釋者</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;">(D)</td><td style="border:1px solid var(--border); padding:5px;">檢查機器人感應器，確保靠近工作人員時自動停止</td><td style="border:1px solid var(--border); padding:5px;">解釋者</td>
+        </tr>
+      </table>
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b>「解釋者」職責是讓黑盒子的 AI 決策透明化，將演算法轉化為人類能理解的內容。</li>
+        <li><b style="color:var(--red)">● 角色修正：</b><br>
+          (A) 應為「維持者」（維護社會倫理）。<br>
+          (B) 雖然內容正確（訓練師），但若依據單選題標準，(C) 的定義對應最為具體。*(註：部分版本可能將 B 視為正確，建議學生依敘述最無爭議者優先)*。<br>
+          (D) 應為「維持者」（維護安全標準）。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>分類應用：</b>將抽象職業角色（訓練、解釋、維持）應用於具體工作場景的能力。`,
+    wrong: `<b>張冠李戴：</b>容易混淆「解釋（說明決策邏輯）」與「維持（處理安全與倫理防線）」的界線。`,
+    texts: ['邏輯分類', 'AI 角色', '情境對應']
+  },
+  {
+    n: 34,
+    ans: 'B',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p31-34')" style="margin-bottom:12px;">📜 點我查看人機協作原文</button><br>
+      34. 關於上文寫作手法與意義，何者敘述最適當？<br><br>
+      (A) 運用「先定義，再論證」，並以市場數據證明其發展緩慢<br>
+      (B) 以專業機構的觀點，說明在 AI 時代中人類具不可取代的專業價值<br>
+      (C) 說明人類將要完全交代工作給機器，使人力成本降到最低<br>
+      (D) 強調「訓練師」是人機協作中唯一且最重要的核心一環
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (B) 正確：</b><br>文章引用《哈佛商業評論》等機構觀點，旨在說明即使 AI 高度發展，人類在訓練、維護與解釋系統上仍具備核心價值。</li>
+        <li style="margin-top:10px;"><b style="color:var(--red)">● 錯誤辨析：</b><br>
+          (A) 數據顯示發展「迅速」而非緩慢。<br>
+          (C) 強調協作而非「完全交代」。<br>
+          (D) 三種角色並重，並未強調訓練師是唯一或最重要。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>主旨歸納：</b>分析論證手法（引用權威機構）並擷取全文核心主旨。`,
+    wrong: `<b>以偏概全：</b>選項 (D) 雖然提到文中名詞，但加上了「最重要」這種文中未提及的排序，屬於常見的干擾手法。`,
+    texts: ['寫作手法', '全文主旨', '論證分析']
+  },
+  {
+    n: 35,
+    ans: 'A',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p35-38')" style="margin-bottom:12px;">📜 點我查看鳳梨纖維原文與流程</button><br>
+      35. 依據甲文，關於「鳳梨纖維製成紡織品」的效益說明，何者<b>錯誤</b>？<br><br>
+      (A) 低成本創造高利潤<br>
+      (B) 減少碳排放友善環境<br>
+      (C) 同時提高鳳梨產值<br>
+      (D) 受國際價格影響甚低
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--red)">● (A) 錯誤原因：</b><br>文中明確提到「鳳梨葉提煉纖維仍須倚賴人工」、「成本成為難題」，並表示聯盟的目標是「透過技術降低生產成本」。可見目前並非「低成本」。</li>
+        <li><b style="color:var(--green)">● (B) 正確：</b>符合文中提到的永續、減碳、環保需求。</li>
+      </ul>
+    `,
+    keypoint: `<b>文本細節比對：</b>測驗學生能否識別產業發展中的「現實挑戰（高成本）」與「理想目標（環保）」。`,
+    wrong: `<b>程度偏差：</b>學生常對永續產業有美好想像，誤以為廢物利用必為「低成本」，忽略文中提到的人工投入難度。`,
+    texts: ['永續發展', '經濟效益', '細節辨析']
+  },
+  {
+    n: 36,
+    ans: 'A',
+    diff: 'hard',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p35-38')" style="margin-bottom:12px;">📜 點我查看鳳梨纖維原文與流程</button><br>
+      36. 依據上述資料，關於鳳梨紗成衣原料、產程、價值的敘述，何者正確？<br><br>
+      (A) 目前 Step 1-4 段仍需部分仰賴人工，導致成本控制面臨挑戰<br>
+      (B) Step 5-6 透過自動化技術改良，目前已達成平價實惠的最終目標<br>
+      (C) 文中指出鳳梨葉產能極高，現階段已經超越鳳梨果實本身的產值<br>
+      (D) 為了確保舒適度，獲獎產出的成衣原料係由 100% 鳳梨纖維組成
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (A) 正確：</b><br>甲文提到提煉纖維（對應 Step 1-4）仍須倚賴人工，導致成本高昂成為難題。</li>
+        <li style="margin-top:10px;"><b style="color:var(--red)">● 其他錯誤：</b><br>
+          (B) 平價實惠是「目標」，目前尚未完全普及。<br>
+          (C) 鳳梨葉收購價是「幾乎追平」鳳梨本身，而非產值已超越。<br>
+          (D) Step 3 顯示會「混合其他纖維」，並非 100% 鳳梨纖維。
+        </li>
+      </ul>
+    `,
+    keypoint: `<b>圖文整合判讀：</b>要求學生將「乙圖的步驟」與「甲文的描述」進行邏輯對應。`,
+    wrong: `<b>盲區現象：</b>選項 (B) 的「已達成」是誘答點，文中強調這仍是開發團隊努力的「目標」。`,
+    texts: ['圖文整合', '生產流程', '邏輯判斷']
+  },
+  {
+    n: 37,
+    ans: 'D',
+    diff: 'medium',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p35-38')" style="margin-bottom:12px;">📜 點我查看鳳梨纖維原文與流程</button><br>
+      37. 依據上述資料，臺灣要保持鳳梨纖維紡織品在國際市場的領先地位，可做的努力是：<br><br>
+      (A) 運用新穎的行銷手法廣為宣傳<br>
+      (B) 運用科技提升鳳梨果實品質<br>
+      (C) 學習日本手工取纖維的技術<br>
+      (D) 跨領域產業整合以提升競爭力
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (D) 正確：</b><br>文中強調臺灣組成的「國家隊」整合了農場、毛紡廠與成衣商，並透過跨部會支持推動精品，這種「跨領域產業整合」才是核心優勢。</li>
+      </ul>
+    `,
+    keypoint: `<b>主旨歸納與策略分析：</b>從文中「國家隊」的描述推論出整體產業協作的價值。`,
+    wrong: `<b>以偏概全：</b>選項 (B) 科技提升品質雖有提到，但僅為局部手段，不如 (D) 涵蓋全面。`,
+    texts: ['產業策略', '核心競爭力', '歸納分析']
+  },
+  {
+    n: 38,
+    ans: 'C',
+    diff: 'easy',
+    preview: `
+      <button class="passage-btn" onclick="event.stopPropagation(); showPassage('p35-38')" style="margin-bottom:12px;">📜 點我查看鳳梨纖維原文與流程</button><br>
+      38. 依據上述資料，從農產廢棄物到時尚布料的轉化，與以下何者理念相呼應？<br><br>
+      (A) 前人種樹，後人乘涼<br>
+      (B) 焚林而獵，涸澤而漁<br>
+      (C) 物盡其用，變廢為寶<br>
+      (D) 強本節用，人給家足
+    `,
+    explain: `
+      <ul style="text-align:left; list-style:none; padding:0;">
+        <li><b style="color:var(--green)">● (C) 正確：</b><br>將原本要丟棄的鳳梨廢葉轉化為高品質布料，完美契合「物盡其用、變廢為寶」的循環經濟精神。</li>
+      </ul>
+    `,
+    keypoint: `<b>核心價值連結：</b>測驗學生對「循環經濟」抽象概念與對應成語的聯想力。`,
+    wrong: `<b>套路偏誤：</b>學生可能快速掃描到「節」字就選 (D)，卻忽略文章重點在於「廢物的再生」而非單純節約。`,
+    texts: ['循環經濟', '成語運用', '核心價值']
+  },
+  
+
+  ];
+
+  // ==========================================
+  // ⚠️ 第二步：題組文章資料庫 (請在這裡把文章填進去)
+  // ==========================================
+  const passagesData = {
+    'p11-15': {
+  title: '📖 閱讀一：唐宋詩之演變與特徵 (第 11–15 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b style="color:var(--blue);">【甲】</b><br>
+      中國古典詩歌從《詩經》開始，歷經《楚辭》、漢魏樂府詩、《古詩十九首》。五言古詩成立於漢朝，盛行於魏、晉、南北朝，到了唐朝已趨衰落。<br><br>
+      七言古詩及律詩、絕句，經過長時期醞釀，加上初唐時期，沈佺期、宋之問確立律詩的平仄、對仗和押韻規則，唐代詩人大量寫作這三種詩體，造成唐詩興盛之氣象。唐朝開國，文學潮流沿襲前朝餘風，文詞華美卻內容空泛，仍有南朝浮靡之氣。<br><br>
+      唐朝「開元盛世」和天寶前期，政治經濟鼎盛，朝廷推行科舉制度，<b>以詩取士</b>，使文人對寫詩趨之若鶩。盛唐詩派包含：以王、孟為代表的山水田園派；高、適為代表的邊塞詩派；李白代表的浪漫主義；以及杜甫反映社會動盪的現實主義。<br><br>
+      「安史之亂」後，唐朝由盛轉衰。盛唐境界太高讓後人難以超越，中唐詩壇另闢蹊徑：白居易、元稹等「新樂府詩人」抨擊政治、反映民生，走<b>平易路線</b>；韓愈、孟郊等則追求<b>險怪、幽僻、苦澀</b>，韓愈更以散文句法入詩，後人評為「<b>以文為詩</b>」。晚唐則由「小李杜」大放異彩，杜牧長於詠史絕句，李商隱則精於七律，風格瑰麗但用典隱晦。<br><br>
+      
+      <b style="color:var(--blue);">【乙】</b><br>
+      宋代詩歌在古文運動及理學盛行下，趨於<b>散文化、議論化、哲理化</b>。歐陽脩效法韓愈「以文為詩」，打破格律拘束，擴大韓詩對宋詩影響。宋詩常以平淡、不加雕飾的樸素語言表達，不避通俗詞句，淺白如口語。<br><br>
+      受理學影響，宋人常在詩中議論事理，使主題擴及哲學範圍；但在遣辭用字、抒發情感、營造詩境等方面，則遜於唐詩。從文學流變看，唐詩已達極致，宋詩則另闢新徑，崇尚議論與思辨，內容作法大變革。下表呈現唐、宋詩特色：<br><br>
+      
+      <table style="width:100%; border-collapse: collapse; margin-top:10px; font-size:0.9em; text-align:center; border:1px solid var(--border);">
+        <tr style="background-color:var(--warm);">
+          <th style="border:1px solid var(--border); padding:5px;">時代</th>
+          <th style="border:1px solid var(--border); padding:5px;">唐詩</th>
+          <th style="border:1px solid var(--border); padding:5px;">宋詩</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;"><b>性質</b></td>
+          <td style="border:1px solid var(--border); padding:5px;">主情韻、含蓄</td>
+          <td style="border:1px solid var(--border); padding:5px;">主理趣、顯露</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;"><b>表現</b></td>
+          <td style="border:1px solid var(--border); padding:5px;">蘊韻於言外</td>
+          <td style="border:1px solid var(--border); padding:5px;">發意盡其中</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;"><b>風格</b></td>
+          <td style="border:1px solid var(--border); padding:5px;">典雅華麗</td>
+          <td style="border:1px solid var(--border); padding:5px;">散文化、俚俗化</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid var(--border); padding:5px;"><b>作法</b></td>
+          <td style="border:1px solid var(--border); padding:5px;">婉而微，多用比興</td>
+          <td style="border:1px solid var(--border); padding:5px;">徑以直，直抒為主</td>
+        </tr>
+      </table>
+    </div>
+  `
+},
+    'p16-18': {
+  title: '📖 閱讀二：僧磬自鳴 (第 16–18 題)',
+  content: `
+    <div style="line-height:1.8;">
+      洛陽有僧，房中有磬，日夜自鳴。僧以為怪，懼而成疾。求術士百方禁之，終不能已。曹紹夔與僧善，來問疾，僧俱以告。俄，擊齋鐘，磬復作聲。紹夔笑曰：「明日可設盛饌，當為除之。」僧雖不信紹夔言，然冀其有效，乃具候以待之。食訖，出懷中銼，銼磬數處，其響遂絕。僧苦問其所以，紹夔云：「此磬與鐘律合，擊彼此應。」僧大喜，其疾亦愈。（韋絢《劉賓客嘉話錄》）
+    </div>
+  `
+},
+    'p19-23': {
+  title: '📖 閱讀三：紅樓夢的大觀園經濟學 (第 19–23 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b style="color:var(--blue);">【甲】</b><br>
+      平兒進入廳中，他姐妹三人正議論些家務...見他來了，探春便命他腳踏上坐了，因說道：「我想的事不為別的，因想著我們一月有二兩月銀外，丫頭們又另有月錢。前兒又有人回，要我們一月所用的頭油脂粉，每人又是二兩。這又同剛學裡的八兩一樣，重重疊疊、事雖小，錢有限，看起來也不妥當，你奶奶怎麼就沒想到這個？」<br><br>
+      平兒笑道：「姑娘們的每月這二兩，原不是為買這些的，原為的是一時當家的奶奶、太太或不在...省得找人去。這原是恐怕姑娘們受委屈...我就疑惑，不是買辦脫了空，遲些日子，就是買的不是正經貨，弄些使不得的東西來搪塞。」<br><br>
+      探春、李紈都笑道：「你也留心看出來了。脫空是沒有的，也不敢，只是遲些日子。催急了，不知哪裡弄些來，不過是個名兒，其實使不得，依然得現買。就用這二兩銀子，另叫別人的奶媽子的或是弟兄哥哥的兒子買了來，才使得。若使了官中的人，依然是那一樣的。不知他們是什麼法子，是鋪子裡壞了不要的，他們都弄了來，單預備給我們？」<br><br>
+      平兒笑道：「買辦買的是那樣的，他買了好的來，買辦豈肯和他善開交，又說他使壞心，要奪這買辦了。<u>所以他們也只得如此，寧可得罪了裡頭，不肯得罪了外頭辦事的人</u>。姑娘們只能可使奶媽媽們，他們也就不敢閒話了。」（節錄自《紅樓夢》第五十六回）<br><br>
+
+      <b style="color:var(--blue);">【乙】</b><br>
+      探春從賴大家的面子借來這個點子，但是「徒法不足以自行」，寶釵幫他想得更細膩些，提醒探春要選對人、歸對帳。因為一個好的制度，要能讓眾人得蒙其利，否則這筆新創的財源，可能變成新釀的風波...<br><br>
+      寶釵建議，這些「承包商們」可以從大觀園獲得很大的進帳，但是他們不能只享權利、不盡義務，除了上繳一定的錢糧外，還必須要負責大觀園裡各房的雜項開銷，如此帳房每年將因此省下約下四百多兩銀子。而且有承包到園囿的媽媽們，每年也要提撥一筆經費，讓沒有承包到的老媽子們，也能分享到一些好處。更關鍵的是，寶釵還建議，若能將這些省下來的銀子轉去置產...「一年四百兩，二年八百兩。打租的房子也能多買幾間，薄沙地也可以添幾畝了。」<br><br>
+      寶釵原本就是皇商後代，更勝王熙鳳的是，他識字、懂得從文章中尋找可以致用的學問，經濟頭腦果然一流。他懂得把錢看成資本，用資本購置資產，如果把資產孳息再拿去投資置產，如此循環不盡的話，大觀園不就變成一個創造財富的自動複利機器了。<br><br>
+      天生就是「生意囝仔」的寶釵，懂得管理的精要，對下人誘之以利、喻之以義，目的是讓他們自動自發的管好大觀園...（節錄自朱國鳳《紅樓夢教你的十堂理財課》）
+    </div>
+  `
+},
+   'p24-26': {
+  title: '📖 閱讀四：卡達世足賽的水資源與科學 (第 24–26 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b style="color:var(--blue);">【甲】</b><br>
+      絕大多數國土都是沙漠、境內無河流的卡達，是公認水資源極為吃緊的國家之一。由世界銀行資料可得知，從 1901 至 2021 年，卡達年均降雨量約 71.3 毫米。舉辦世足賽得用多少水？為了維護球場草皮，卡達各場館以及許多訓練場，平均每天都要噴灑 1 萬公升的水；除此之外，卡達還要有本事因應各國球隊、上百萬觀光客賽期間的用水。「如果只倚賴天然水資源，卡達人口大概只會剩下 1 萬 4000 人，連世足賽場館的 4 分之 1 都坐不滿。」卡達大學海洋科學系副教授本哈馬杜說。<br><br>
+      總人口超過 290 萬的卡達，究竟是如何克服沙漠氣候，讓居民獲得充足用水，甚至還能舉辦世界盃？科學家指出，「卡達的水資源其中絕大部分來自海水淡化，幾乎可供當地 100% 的家庭使用。」靠海水淡化廠支應卡達居民用水並不輕鬆，因為卡達家庭每日用水量，平均高達 430 公升，是全球生活用水量的「前段班」國家之一。即使卡達成功地靠海水淡化廠供給人民及本屆世界盃所需用水，但海水淡化廠的運作過程採用大量碳氫化合物燃料，極為耗能，對卡達的減碳目標顯然不是件好事。<br><br>
+
+      <b style="color:var(--blue);">【乙】</b><br>
+      也許足球看起來簡單，其實考驗著極高的技巧和耐力。根據實際的研究，在足球場上下半場的 90 分鐘裡，每位球員的奔跑里程數平均至少都要 11 公里，還得充滿爆發力和速度，這遠比網球的 4.8 公里、籃球的 4 公里，以及棒球的 60 公尺還要高上不少。比賽時，球員不斷在場中來回奔跑時，很多球員在球場上是 90 分鐘踢滿的。專家說，足球運動員要有足夠的耐力、隨時準備好能夠突然加速的衝刺力，真正能補充體力的時間只有短暫的中場休息。<br><br>
+      其次，在球場上，前鋒、中場和後衛都有不同的職責和義務，基本上每個球員都要擁有積極的進攻與防守能力，在球場上，球員還得依據領先與否的狀況，做出適當應對和決策。專家也強調，足球非常的難以預測，它甚至不是一個完整的球體，所以必須在正確的位置擊球，才能將球踢到想要踢的地方，甚至靠著獨特的旋轉方式、擊球角度，以避開防守球員、守門員，用刁鑽的角度進球。任何一點點微幅的差距，都會連帶改變後續的結果，空氣中的風向和濕度甚至也可能成為得分與否的關鍵。
+    </div>
+  `
+},
+   'p27-30': {
+  title: '📖 閱讀五：擊磬與鼓琴—知音與處世 (第 27–30 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b style="color:var(--blue);">【甲】</b><br>
+      子擊磬於衛，有荷蕢者而過孔氏之門者，曰：「有心哉，擊磬乎！」既而曰：「鄙哉！硜硜乎！莫已知也，斯已而已矣。『深則厲，淺則揭。』」子曰：「果哉！末之難矣。」（《論語‧憲問》）<br><br>
+
+      <b style="color:var(--blue);">【乙】</b><br>
+      伯牙鼓琴，鍾子期聽之，方鼓琴而志在太山，鍾子期曰：「善哉乎鼓琴，巍巍乎若太山。」少選之間，而志在流水，鍾子期復曰：「善哉乎鼓琴，湯湯乎若流水。」鍾子期死，伯牙破琴絕弦，終身不復鼓琴，以為世無足復為鼓琴者。非獨琴若此也，賢者亦然。雖有賢者，而無禮以接之，賢者奚由盡忠哉？驥不自至，千里而後蟻；廉者不自貴，待士而後尊。（《呂氏春秋‧本味》）<br><br>
+
+      <hr style="border:0; border-top:1px dashed var(--border); margin:15px 0;">
+      <b style="color:var(--muted);">【閱讀原文注釋】</b><br>
+      <ol style="font-size:0.95em; color:var(--ink);">
+        <li><b>荷蕢：</b>荷（ㄏㄜˋ），扛、背負。蕢（ㄎㄨㄟˋ），用草繩或竹片編成的草筐。指一名背著草筐路過的隱士。</li>
+        <li><b>硜硜：</b>音 ㄎㄥ ㄎㄥ，形容敲擊石聲，引申為鄙陋而頑固的樣子。</li>
+        <li><b>深則厲，淺則揭：</b>比喻人應依情勢不同，彈性調整處世的方式。</li>
+        <li><b>果哉！末之難矣：</b>指這人果決地將世事置之度外，我也沒什麼好責備（難）他的了。</li>
+        <li><b>湯湯：</b>音 ㄕㄤ ㄕㄤ，形容水勢浩大、流動的樣子。</li>
+        <li><b>破琴絕弦：</b>毀壞琴身，割斷琴弦。比喻失去知音，不再展現才華。</li>
+        <li><b>驥：</b>好馬、千里馬。</li>
+      </ol>
+    </div>
+  `
+},
+    'p31-34': {
+  title: '📖 閱讀六：人機協作—AI 時代的新夥伴關係 (第 31–34 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b>人機協作（Human-Machine Collaboration）</b>是指人類與機器，特別是智慧機器，而非普通機器，例如人工智慧、機器人、自動化系統等，共同工作、互補合作，發揮各自的優勢來達成任務、提升效率或創造價值。人機協作並非單方面的替代或取代，而是強調互補與調適。現代 AI 或自動化系統可以透過人類回饋來進行優化，人類也可以透過機器，藉此創造交互的互補性格。根據麻省理工學院的研究，人機協作可以有效提升組織工作效率，減少 85% 的人力閒置時間，大幅降低成本。<br><br>
+      「 [ Box ] 」埃森哲（Accenture）針對這個問題，提出人類在人機協作中扮演的三種角色：<br>
+      <ul style="list-style:none; padding-left:10px;">
+        <li><b>1. 訓練師：</b>人員負責蒐集、整理大量的訓練相關資料，教導機器學習如何執行任務。在一些頂尖的科技公司、研究團體，都已經擁有成熟的訓練人員。</li>
+        <li><b>2. 解釋者：</b>AI 做出結論前，經過了什麼樣的思考脈絡？因著什麼樣的數據而作出決定？這往往是不透明的。因此人機協作也需要這方面的專家，來替使用者解釋機器的行為。</li>
+        <li><b>3. 維持者：</b>維持者負責維持 AI 系統的運作安全、確保其行為符合社會倫理。例如：維護安全的工程師，專門幫助工業機器人辨識出周邊的人類，而且確保機器人不會傷害人類；或是有一些系統研發者負責維護機器人遵循道德標準、法律規範，避免歧視、甚至歧視、暴力等事件發生。</li>
+      </ul>
+      相關產業不斷升級，各國政府也持續投資，讓人機協作在全球需求急遽普及。在 2025 年 5 月發佈研究統計，顯示全球的智慧機器人市場在 2025 年已來到 14.2 億美元，預計在 2028 年來到 33.8 億美元，顯示其快速擴張的趨勢。
+
+當人機協作持續發展，其中一大重要趨勢就是協作方式將不再一樣。過去人類和機器多為「使用者和工具」的關係，但在 AI 與自動化系統快速進化的未來，人機協作方式將更多轉變為**「夥伴協作」**，機器不再只是接收指示的工具，而是能主動回應、甚至共同參與決策。
+    </div>
+  `
+},
+    'p35-38': {
+  title: '📖 閱讀七：鳳梨纖維與循環經濟 (第 35–38 題)',
+  content: `
+    <div style="line-height:1.8;">
+      <b style="color:var(--blue);">【甲】文章內容</b><br>
+      揚名國際的鳳梨纖維紡織品開發，源於優良纖維企業整合臺灣骨幹農場、毛紡廠、成衣製造外銷商等，組成的一支國家隊。鳳梨紗在臺灣的生產追溯至日治時代。偏好天然織物的人民以手工藝方式產出優質纖維織布，然而受限於技術，這類的鳳梨纖維產量極稀，多製成配件、鞋子、便當巾等小物。臺灣早期生產大多透過手動方式將鳳梨葉打碎、脫膠洗滌取纖。取纖過程決定了品質與銷貨價格，而破壞性極強的生產方式使得產出的纖維相對粗糙。隨著臺灣發展出領先世界的自動化技術，加上後段製程改良，鳳梨紗織品最終成功地研發出舒適的衣物材料。<br><br>
+
+根據工研院 2024 年的數據，鳳梨除供應國內極大的市場需求外，更為農產外銷創造了可觀的收益。鳳梨纖維所生的產業鏈產值更達數億元，而每 100 公斤的鳳梨葉僅能產出 1 公斤的鳳梨纖維，因此鳳梨紗線最初的產量與產值微乎其微。然而隨著鳳梨熱發，鳳梨葉如今身價翻漲，一公頃收購價已升至五十二元，幾乎追平鳳梨本身的價格。原料成本的提升，加上從葉片採收、處理到提煉成纖維的生產流程，部分仍須倚賴人工，每公頃土地需要投入四五萬元，使得鳳梨紗成品成本成為難題。<br><br>
+
+提高良率的同時全自動化生產，透過技術降低生產成本，成為聯盟成員們自始至終的目標。他們相信隨著產量穩定、布料價格達到一般市井小民也願意消費的價格時，才能將原本需花費大量人力與金錢的廢產尾端轉換為收入。在品牌發現問題前，原料端先行嘗試。除了透過農民與企業對溫度與濕度係數加強以提升鳳梨與葉片品質，以及持續推動紡織技術創新，也透過農業資源永續利用，與農業設計研究院三方支持，跨部會推動臺灣本土鳳梨葉纖維精品，強力將優質的臺灣纖維產品快速推向國際，推廣永續、減碳、環保需求的商業產業。（改寫自《從廢棄農業廢物到永續時尚：臺灣鳳梨紗》）<br><br>
+
+      <b style="color:var(--blue);">【乙】鳳梨纖維循環經濟產業流程簡圖</b><br>
+      <div style="background:var(--light-bg); padding:15px; border-radius:8px; border:1px solid var(--border); font-size:0.9em;">
+        <b>鳳梨紗成衣產程：</b><br>
+        Step 1：鳳梨廢葉(棄)收集<br>
+        Step 2：提煉纖維、脫膠、洗滌<br>
+        Step 3：混合其他纖維<br>
+        Step 4：紡成各式紗線<br>
+        <span style="color:var(--red);">★ 後段自動化技術轉型點：</span><br>
+        Step 5：織成各式布料<br>
+        Step 6：製作成衣服飾
+      </div>
+    </div>
+  `
+},
+   'p34-36': {
+      title: '📖 閱讀八：第 34–36 題 (臺灣鞋業王國傳奇)',
+      content: `
+      <div style="background-color: #f8f9fa; padding: 18px; border-left: 5px solid #4a90e2; margin-bottom: 15px; line-height: 1.8; color: #333; font-size: 0.95em;">
+        <strong>【閱讀材料】臺灣鞋業王國傳奇</strong><br>
+        　　2018年11月18日，由東海大學東海路2號舊教職員宿舍翻修而成的「Jimmy House」舉行揭牌儀式，紀念九興控股創辦人陳建民（英文名Jimmy）逝世十週年。<br><br>
+        　　出席揭牌儀式的有九興控股董事長蔣至剛、通佳鞋業董事長蔡朝嘉、隆典實業董事長黃振元、聯運鞋業總經理張澄照、寶成集團鞋合資事業群總經理龔松煙、鞋盒大王聯聚建設董事長江韋侖等近百人。他們掌握了全球一半LVMH（路易威登）鞋子、全球第一與第三大運動鞋代工、全球第一大特殊鞋（如戶外打獵鞋）、全球第一大精品鞋盒。有的則自創品牌，如Stella Luna或ASH，打入世界精品鞋市場。這群人如果突然不做鞋子，全球會有1億人買不到中高檔鞋。<br><br>
+        　　當天有些人遠從越南、孟加拉、印度趕回來參加活動。臺灣從三十多年前布滿鞋廠，到九○年代出走海外，這群人依然維繫了深厚感情與供應鏈關係──即便鞋王間不免競爭，例如陳建民與蔡朝嘉客戶重疊，仍是惺惺相惜的朋友。<br><br>
+        　　這些年，臺灣鞋業面臨新的挑戰，許多工廠因人工不再便宜而自中國移出。但臺商到了世界各地，不僅很快蓋起工廠，還能接起供應鏈，例如九興加碼北越，聯聚也緊跟在後，鞋廠與供應商合作如昔。<br><br>
+        　　龔松煙說：「我們想透過Jimmy House告訴大家，當年什麼資源都沒有，也能有今天的成就。如今臺灣依然掌握全球最重要的製鞋供應鏈，即使工廠分布世界各地，研發中心仍會設在臺灣。年輕人如果願意多了解並加入鞋業，絕對大有可為。」<br><br>
+        　　當天不克參加的工作鞋大王何樹滋，已在2015年與蔡朝嘉、江韋侖等人創辦臺灣鞋業教育基金會。雖然製鞋工廠愈走愈遠，鞋王們卻愈來愈團結，為培育臺灣下一代人才而努力。（改寫自呂國禎〈全球逾半LVMH高檔鞋，臺灣人做的！鞋王們齊聚告訴你鞋業王國傳奇〉）
+      </div>`
+    },
+   'p37-38': {
+      title: '📖 閱讀九：第 37–38 題 (焦桐〈論吃飯〉)',
+      content: `
+      <div style="background-color: #fff9f2; padding: 18px; border-left: 5px solid #d35400; margin-bottom: 15px; line-height: 1.8; color: #333; font-size: 0.95em;">
+        <strong>【閱讀材料】焦桐〈論吃飯〉</strong><br><br>
+        　　米飯總帶著樸素的美感，自足而清純。袁枚說：「飯之甘，在百味之上，知味者，遇好飯不必用菜。」飯如果優秀，不必佐任何菜肴，即滋味無窮。<br><br>
+        　　米的天性既純真又深情，跟什麼水結合，加熱，就變成什麼飯。若用雞汁煮飯，即煮出雞飯；加入薑汁，則煮出薑飯；加入檸檬汁，就是檸檬飯；加入椰漿，自然呈現椰漿飯；加入墨魚汁，將變出烏亮的墨魚飯。<br><br>
+        　　不過也並非每種米皆如此。如長米有點像騎牆派，蒸煮後不具黏性，顆粒各自獨立，善變，不強調自我，適合用來製作各式菜飯或炒飯。香米則個性拘泥，堅持主體性，烹煮時會散發芳香，不宜添加咖哩、椰汁、番茄等外物。<br><br>
+        　　吃飯很像家居生活，平常地位低落，往往忽略其存在，名稱明明叫「主食」，卻成附屬品，講究的飯館往往專吃各式菜肴，不配一口飯。白飯之於佳肴，好比畫布之於色彩和線條，一席筵宴總不乏華麗的菜肴，互相爭奇鬥豔，但若缺少白飯的搭配調和，不免彼此扞格。
+      </div>`
+    }
+  };
+
+  // ==========================================
+  // 以下是所有系統功能的邏輯 (都不用動！)
+  // ==========================================
+
+  // 切換頁籤
+  function showTab(tabId) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    
+    const btns = document.querySelectorAll('.tab-btn');
+    if(tabId === 'scores') btns[0].classList.add('active');
+    if(tabId === 'review') btns[1].classList.add('active');
+    if(tabId === 'groups') btns[2].classList.add('active');
+  }
+
+  // 計算成績與落點
+  function calcScore() {
+    const correct = parseInt(document.getElementById('correct-count').value) || 0;
+    const essay = parseInt(document.getElementById('essay-score').value) || 0;
+    const total = (Math.min(correct, 38) * 2) + Math.min(essay, 24);
+    
+    document.getElementById('result-score').innerText = total + " 分";
+    document.getElementById('result-fill').style.width = total + "%";
+    
+    let label = "";
+    if (total >= 78) label = "🎯 頂標水準（前 12%）";
+    else if (total >= 66) label = "🟢 前標水準（前 25%）";
+    else if (total >= 52) label = "🟡 均標水準（50%）";
+    else if (total >= 40) label = "🟠 後標水準（後 25%）";
+    else if (total >= 30) label = "🔴 底標水準（後 12%）";
+    else label = "💡 需要再加油喔！";
+    document.getElementById('result-label').innerText = label;
+  }
+
+  // 渲染題目列表
+  function renderQuestions(diff) {
+    const list = document.getElementById('q-list');
+    list.innerHTML = ''; 
+    const filtered = diff === 'all' ? qData : qData.filter(q => q.diff === diff);
+    
+    filtered.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = 'q-' + q.n;
+      let diffLabel = q.diff === 'easy' ? '★ 基礎' : q.diff === 'medium' ? '★★ 中等' : '★★★ 難';
+      
+      card.innerHTML = `
+        <div class="q-header" onclick="toggleQ(this)">
+          <div class="q-num">${q.n}</div>
+          <div class="q-preview">${q.preview}</div>
+          <div class="q-meta">
+            <span class="difficulty diff-${q.diff}">${diffLabel}</span>
+            <div class="q-answer">${q.ans}</div>
+            <svg class="q-toggle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+        </div>
+        <div class="q-body">
+          <div class="q-explain">
+            <div class="explain-title">📝 解析</div>
+            <div class="explain-text">${q.explain}</div>
+          </div>
+          <div class="key-point">💡 <strong>複習重點</strong>：${q.keypoint}</div>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  // 展開卡片
+  function toggleQ(el) { el.closest('.q-card').classList.toggle('open'); }
+
+  // 篩選題目
+  function filterQ(diff, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderQuestions(diff);
+  }
+
+  // 跳轉題組
+  function goToQ(num) {
+    showTab('review');
+    filterQ('all', document.querySelector('.filter-btn'));
+    setTimeout(() => {
+      const el = document.getElementById('q-' + num);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('open');
+      }
+    }, 150);
+  }
+
+  // 投屏模式切換
+  function toggleProjMode() { document.body.classList.toggle('proj-mode'); }
+
+// 🌟 終極投屏版：題組文章切換 (含關閉按鈕)
+  function showPassage(groupId) {
+    const container = document.getElementById('fixed-passage-container');
+    const content = document.getElementById('passage-content');
+    
+    if (passagesData[groupId]) {
+      // 1. 顯示文章內容 (✨ 這裡幫你加了上下兩顆超明顯的「關閉」按鈕！)
+      content.innerHTML = `
+        <div style="text-align: right; margin-bottom: 10px;">
+          <button onclick="closePassage()" style="background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;">❌ 關閉原文，顯示所有題目</button>
+        </div>
+        <div class="passage-title">${passagesData[groupId].title}</div>
+        <div class="an-text">${passagesData[groupId].content}</div>
+        <button onclick="closePassage()" style="margin-top: 20px; width: 100%; background: #e74c3c; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-size: 18px; font-weight: bold;">❌ 講解完畢！關閉原文，繼續下一題</button>
+      `;
+      container.classList.add('open');
+      
+      try { showTab('review'); } catch(e) {} 
+      
+      // 2. 追蹤定位魔法：把你點擊的那題找出來，把文章搬到它頭上！
+      if (window.event && window.event.target) {
+        const clickedBtn = window.event.target;
+        const targetQuestionCard = clickedBtn.closest('.q-card');
+        if (targetQuestionCard) {
+          targetQuestionCard.before(container); 
+        }
+      }
+
+      // 3. 解析題號並隱藏其他無關題目
+      const match = groupId.match(/p(\d+)-(\d+)/);
+      if(match) {
+        const start = parseInt(match[1]);
+        const end = parseInt(match[2]);
+        
+        document.querySelectorAll('.q-card').forEach(card => {
+          const qNum = parseInt(card.id.replace('q-', ''));
+          if (qNum >= start && qNum <= end) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    }
+  }
+
+  // 網頁載入時初始化
+  window.onload = () => { if (typeof qData !== 'undefined') renderQuestions('all'); };
+
+// 🌟 新增：關閉文章並恢復所有題目的按鈕功能
+  function closePassage() {
+    const container = document.getElementById('fixed-passage-container');
+    container.classList.remove('open'); // 把文章收起來
+    
+    // 把所有被隱藏的題目全部叫回來！
+    document.querySelectorAll('.q-card').forEach(card => {
+      card.style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
